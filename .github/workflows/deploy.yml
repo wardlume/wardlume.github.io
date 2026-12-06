@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          live="$(curl -fsSL https://wardlume.github.io/version.json || echo '{}')"
+          live="$(curl -fsSL https://wardlume.shipronin.com/version.json || echo '{}')"
           release="$(gh api repos/arpitagarwal1301/wardlume/releases/latest -q .tag_name)"
           docs="$(gh api repos/arpitagarwal1301/wardlume/commits/main -q .sha)"
           downloads="$(gh api --paginate 'repos/arpitagarwal1301/wardlume/releases?per_page=100' -q '.[].assets[].download_count' | awk '{s+=$1} END {print s+0}')"

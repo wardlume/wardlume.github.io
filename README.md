@@ -2,7 +2,7 @@
 
 The website for [Wardlume](https://github.com/arpitagarwal1301/wardlume), a botsitting ward for your Mac.
 
-Live at **https://wardlume.github.io**
+Live at **https://wardlume.shipronin.com**
 
 ## Develop
 

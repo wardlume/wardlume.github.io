@@ -1,10 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Served from https://wardlume.github.io (GitHub Pages, org site).
-// For a custom domain later: change `site`, add public/CNAME.
+// Served from https://wardlume.shipronin.com (GitHub Pages, org site; wardlume.github.io redirects here).
 export default defineConfig({
-  site: 'https://wardlume.github.io',
+  site: 'https://wardlume.shipronin.com',
   trailingSlash: 'never',
   // download.html is served at /download on GitHub Pages: no trailing-slash redirects.
   build: { format: 'file' },
