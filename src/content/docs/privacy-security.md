@@ -34,7 +34,7 @@ A network monitor such as [LuLu](https://objective-see.org/products/lulu.html) (
 
 Updates are the one exception, and they don't run inside Wardlume:
 - The open-source [Sparkle](https://sparkle-project.org) updater's downloader runs in **its own sandbox**, with network access only.
-- It fetches the update feed from `wardlume.github.io` and, when you install, the update from Wardlume's public GitHub releases.
+- It fetches the update feed from Wardlume's website (`wardlume.github.io`, which redirects to `wardlume.shipronin.com`) and, when you install, the update from Wardlume's public GitHub releases.
 - Every update is **signed** and checked before it's installed.
 - **Nothing about you or your Mac is sent.**
 

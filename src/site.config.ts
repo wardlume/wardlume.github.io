@@ -3,7 +3,7 @@
 
 export const site = {
   name: 'Wardlume',
-  url: 'https://wardlume.github.io',
+  url: 'https://wardlume.shipronin.com',
   tagline: 'Cast a watching ward over your Mac.',
   subtitle: 'See your AI agents work. Intruders can’t.',
   description:
@@ -34,7 +34,7 @@ export const site = {
   },
 
   // Leave empty to hide. Shown on Support and Pricing.
-  contactEmail: 'workwithvinshu@gmail.com',
+  contactEmail: 'hello@shipronin.com',
 
   // Top-of-home banner. `latest` describes the newest release (update it each
   // release); `always` is a standing highlight shown next to it on every release.

@@ -3,7 +3,8 @@ import { site } from '../site.config';
 import { ghFetch } from '../lib/github';
 
 // Sparkle update feed for the in-app updater (Wardlume 1.7.4+ asks
-// https://wardlume.github.io/appcast.xml). The canonical feed is appcast.xml in
+// https://wardlume.github.io/appcast.xml, which 301-redirects to
+// https://wardlume.shipronin.com/appcast.xml). The canonical feed is appcast.xml in
 // the public storefront repo, written there by the app's release process with
 // EdDSA-signed items; this route just serves it from the site's domain. A
 // change to it is a public-repo commit, so the hourly deploy check picks it up.

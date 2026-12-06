@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-HOST=wardlume.github.io
+HOST=wardlume.shipronin.com
 KEY="$(grep -oE "indexNowKey: '[0-9a-f]+'" src/site.config.ts | grep -oE '[0-9a-f]{32}')"
 [[ -f "public/$KEY.txt" ]] || { echo "✗ public/$KEY.txt missing"; exit 1; }
 
