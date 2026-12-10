@@ -7,7 +7,7 @@ export const site = {
   tagline: 'Cast a watching ward over your Mac.',
   subtitle: 'See your AI agents work. Intruders can’t.',
   description:
-    "Wardlume locks your Mac's keyboard, mouse and trackpad behind a glass shield while AI agents keep working in view. Unlock with Touch ID. Free for personal use.",
+    "Wardlume locks your Mac's keyboard, mouse and trackpad behind a glass shield while AI agents keep working in view. Unlock with Touch ID or Apple Watch.",
   author: 'Arpit Agarwal',
   requirements: 'macOS Tahoe 26+ · Apple Silicon',
 
@@ -61,7 +61,7 @@ export const site = {
 } as const;
 
 // mode 'free'  → personal use free, donations + commercial-license contact.
-// mode 'paid'  → Wardlume Pro: trial, one-time price, Lemon Squeezy checkout,
+// mode 'paid'  → Wardlume Pro: trial, one-time price, Dodo Payments checkout,
 //                refund policy. Flip when v2.0 (licensing) ships.
 export const pricing: {
   mode: 'free' | 'paid';
@@ -80,8 +80,7 @@ export const pricing: {
     saleEnds: string;
     macs: number;
     trialHours: number;
-    refundDays: number;
-    /** Lemon Squeezy checkout link. Empty → Buy points at the contact page. */
+    /** Checkout link (Dodo Payments, once approved). Empty → Buy points at the contact page. */
     checkoutURL: string;
     features: string[];
   };
@@ -102,14 +101,13 @@ export const pricing: {
   paid: {
     product: 'Wardlume Pro',
     plan: 'Lifetime',
-    price: '$19',
+    price: '$15',
     listPrice: '$29',
     saleLabel: 'Launch price',
     saleEnds: '',
     macs: 2,
     trialHours: 48,
-    refundDays: 7,
-    checkoutURL: 'https://wardlume.lemonsqueezy.com/checkout/buy/5ba1e881-1a59-439b-ae86-92a3f8e4f19f',
+    checkoutURL: '',
     features: [
       'The see-through ward on every display',
       'Touch ID, password & Apple Watch unlock',

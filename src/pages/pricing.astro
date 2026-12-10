@@ -9,24 +9,24 @@ const buyHref = p.checkoutURL || '/support#contact';
 const sale = p.saleLabel && (p.saleEnds ? `${p.saleLabel} until ${p.saleEnds}` : p.saleLabel);
 const paidFaq = [
   { q: 'What happens after the trial?',
-    a: `Every feature works for ${p.trialHours} hours, no card needed. After that the ward won't start until you buy a license. Your settings are kept, and a ward that's already up is never interrupted.` },
+    a: `Every feature works for ${p.trialHours} hours, no card needed; starting the trial needs the internet once. Each Mac gets one trial. After that the ward won't start until you buy a license. Your settings are kept, and a ward that's already up is never interrupted.` },
   { q: 'How many Macs can I use it on?',
     a: `One license covers up to ${p.macs} Macs you own or use, for personal or work use.` },
   { q: 'I got a new Mac. Can I move my license?',
     a: 'Yes. On the old Mac open <b>Settings → License → Remove from This Mac</b>, then enter the same key on the new one.' },
   { q: 'Can I get a refund?',
-    a: `Yes, a full refund within ${p.refundDays} days, no questions asked. See the <a href="/refunds">Refund Policy</a>.` },
+    a: `Wardlume doesn't offer refunds, so please use the ${p.trialHours}-hour free trial first. Dodo Payments, our reseller, decides any refund request under its buyer terms, and your consumer rights still apply. An accidental duplicate charge is always refunded. See the <a href="/refunds">Refund Policy</a>.` },
   { q: 'I used Wardlume before it was paid.',
-    a: 'Thank you! Updating from a free 1.x version makes you a <b>Founder</b>: Pro is yours, free, for good. Nothing to do.' },
+    a: 'Thank you! For 90 days after 2.0 is released, a Mac that updates from a free 1.x version becomes a <b>Founder</b>: Pro on that Mac, free, for good. It\'s automatic, for the first 100 Macs. See the <a href="/terms#founder-licenses">Terms</a>.' },
   { q: 'Do I get a receipt or invoice?',
-    a: 'Yes. Checkout is run by Lemon Squeezy, our reseller, which emails a receipt and tax invoice. You can add a company name and tax ID at checkout.' },
+    a: 'Yes. Checkout is run by Dodo Payments, our reseller, which emails a receipt and tax invoice. You can add a company name and tax ID at checkout.' },
   { q: 'Does the app go online to check my license?',
-    a: 'No. Your key is checked on your Mac against a signature built into Wardlume, which stays blocked from the internet. See <a href="/privacy">Privacy</a>.' },
+    a: 'Only through a small, separate license helper, which talks to Wardlume\'s own license server: once to start the trial, when you activate a key, and about once a week after that. It sends an anonymous ID for your Mac, plus the key and your Mac\'s name when you activate. Wardlume itself stays blocked from the internet. Between checks it works offline, for up to 45 days. See <a href="/privacy">Privacy</a>.' },
 ];
 ---
 <Base title="Pricing" description={free
   ? 'Wardlume is free for personal and other noncommercial use. Sponsor its development, or ask about a commercial license.'
-  : `Try Wardlume free for ${p.trialHours} hours, then buy once: ${p.price} for ${p.macs} Macs, every update included. ${p.refundDays}-day refunds.`}>
+  : `Try Wardlume free for ${p.trialHours} hours, then buy once: ${p.price} for ${p.macs} Macs, every update included.`}>
   <div class="container page">
     <header class="center intro">
       <span class="eyebrow">Pricing</span>
@@ -93,23 +93,22 @@ const paidFaq = [
           <p class="muted small">For up to {p.macs} Macs · every update included · personal or work use</p>
           <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
           <div class="stack">
-            <a class={`btn btn-primary ${p.checkoutURL ? 'lemonsqueezy-button' : ''}`} href={buyHref}>Buy {p.product} · {p.price}</a>
+            <a class="btn btn-primary" href={buyHref}>Buy {p.product} · {p.price}</a>
             <a class="btn btn-ghost" href="/download">Try it free for {p.trialHours} hours</a>
           </div>
-          <p class="small muted secure">Secure checkout by Lemon Squeezy. Taxes are added at checkout. <a href="/refunds">{p.refundDays}-day refunds</a>.</p>
+          <p class="small muted secure">Secure checkout by Dodo Payments. Taxes are added at checkout. <a href="/refunds">No refunds</a>, so try it first.</p>
         </div>
 
         <ol class="steps grid grid-3">
           <li class="card"><b>1 · Try it</b><span class="muted small">Download and use every feature free for {p.trialHours} hours.</span></li>
           <li class="card"><b>2 · Buy once</b><span class="muted small">{p.price}, paid once. No subscription, no account.</span></li>
-          <li class="card"><b>3 · Activate</b><span class="muted small">Your key arrives by email. One click activates it.</span></li>
+          <li class="card"><b>3 · Activate</b><span class="muted small">Your key arrives by email. Paste it in Settings → License.</span></li>
         </ol>
 
         <section class="faq-wrap">
           <h2 class="center">Questions</h2>
           <FAQ items={paidFaq} />
         </section>
-        {p.checkoutURL && <script is:inline src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>}
       </>
     )}
 
@@ -119,7 +118,7 @@ const paidFaq = [
       </p>
     ) : (
       <p class="center small muted fine">
-        Prices in US dollars. See the <a href="/terms">Terms of Use</a> and <a href="/refunds">Refund Policy</a>.
+        Prices in US dollars. Checkout may show your local currency and adds tax where you are. See the <a href="/terms">Terms of Use</a> and <a href="/refunds">Refund Policy</a>.
       </p>
     )}
   </div>

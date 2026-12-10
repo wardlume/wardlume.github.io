@@ -12,7 +12,9 @@ const rest = cut > 0 ? html.slice(cut + 4) : html;
 
 const paid = pricing.mode === 'paid';
 const glance: [string, string][] = [
-  ['Personal data', 'None collected. No accounts, analytics, or servers.'],
+  ['Personal data', paid
+    ? 'None collected. No accounts or analytics. The license server knows your Mac only by an anonymous ID.'
+    : 'None collected. No accounts, analytics, or servers.'],
   ['Internet', paid
     ? 'The app has none; macOS enforces it. Two small sandboxed helpers go online: one for signed updates, one for license checks.'
     : 'The app has none; macOS enforces it. Only the separate updater goes online, to fetch signed updates.'],
@@ -22,7 +24,7 @@ const glance: [string, string][] = [
   ['Check it', 'Run the codesign command under “Verify it yourself”, or watch with LuLu or Little Snitch.'],
 ];
 ---
-<Prose title={title} eyebrow="Legal" description="Wardlume is local-only: no servers, no analytics, no accounts." source={`${site.links.github}/blob/main/PRIVACY.md`}>
+<Prose title={title} eyebrow="Legal" description={paid ? 'Wardlume collects nothing: no analytics, no accounts, and the app itself can’t reach the internet. A sandboxed license helper sends only an anonymous Mac ID.' : 'Wardlume is local-only: no servers, no analytics, no accounts.'} source={`${site.links.github}/blob/main/PRIVACY.md`}>
   <Fragment set:html={opener} />
   <div class="glance">
     <p class="label">At a glance</p>

@@ -27,6 +27,6 @@ A wrong touch springs a reaction: a stern **ACCESS DENIED**, a glowering wizard,
 
 - There's always a way out: Touch ID, Apple Watch, your password, or **⌘⌥Esc** Force Quit (which macOS reserves).
 - Unplugging a monitor never unlocks it.
-- It's local-only: no servers, no analytics, no accounts.
+- It's local-only: no analytics, no accounts, and the app itself can't reach the internet.
 
-[Get Wardlume](/download). It's free for personal use.
+[Get Wardlume](/download) and try every feature free for 48 hours.

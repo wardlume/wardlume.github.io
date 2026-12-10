@@ -42,7 +42,7 @@ export const faq = [
   {
     q: paid ? 'How much does it cost?' : 'Is it free?',
     a: paid
-      ? `Try every feature free for ${pricing.paid.trialHours} hours, then buy once: ${pricing.paid.price} for up to ${pricing.paid.macs} Macs, every update included, with ${pricing.paid.refundDays}-day refunds. See <a href="/pricing">Pricing</a>.`
+      ? `Try every feature free for ${pricing.paid.trialHours} hours, then buy once: ${pricing.paid.price} for up to ${pricing.paid.macs} Macs, every update included. Wardlume doesn't offer refunds, so try it first. See <a href="/pricing">Pricing</a>.`
       : 'Yes, for any <b>noncommercial</b> use (personal, study, hobby, nonprofit). Commercial use needs a license. See <a href="/pricing">Pricing</a> and <a href="/terms">Terms</a>.',
   },
   {
