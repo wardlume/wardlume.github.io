@@ -1,7 +1,7 @@
 ---
 import Prose from '../layouts/Prose.astro';
 import { remoteMarkdown } from '../lib/remote-md';
-import { site } from '../site.config';
+import { site, pricing } from '../site.config';
 // Rendered from the public repo's PRIVACY.md at build time. Edit it in the app repo, never here.
 const { title, html } = await remoteMarkdown('PRIVACY.md');
 
@@ -10,16 +10,21 @@ const cut = html.indexOf('</p>');
 const opener = cut > 0 ? html.slice(0, cut + 4) : '';
 const rest = cut > 0 ? html.slice(cut + 4) : html;
 
+const paid = pricing.mode === 'paid';
 const glance: [string, string][] = [
-  ['Personal data', 'None collected. No accounts, analytics, or servers.'],
-  ['Internet', 'The app has none; macOS enforces it. Only the separate updater goes online, to fetch signed updates.'],
+  ['Personal data', paid
+    ? 'None collected. No accounts or analytics. The license server knows your Mac only by an anonymous ID.'
+    : 'None collected. No accounts, analytics, or servers.'],
+  ['Internet', paid
+    ? 'The app has none; macOS enforces it. Two small sandboxed helpers go online: one for signed updates, one for license checks.'
+    : 'The app has none; macOS enforces it. Only the separate updater goes online, to fetch signed updates.'],
   ['Keyboard & mouse', 'Blocked while warded. Never logged.'],
   ['Screen', 'Captured only for the optional Live glass look. Drawn live, never saved.'],
   ['Camera', 'Only for the optional Intruder photo. Photos stay on your Mac and are deleted automatically.'],
   ['Check it', 'Run the codesign command under “Verify it yourself”, or watch with LuLu or Little Snitch.'],
 ];
 ---
-<Prose title={title} eyebrow="Legal" description="Wardlume is local-only: no servers, no analytics, no accounts." source={`${site.links.github}/blob/main/PRIVACY.md`}>
+<Prose title={title} eyebrow="Legal" description={paid ? 'Wardlume collects nothing: no analytics, no accounts, and the app itself can’t reach the internet. A sandboxed license helper sends only an anonymous Mac ID.' : 'Wardlume is local-only: no servers, no analytics, no accounts.'} source={`${site.links.github}/blob/main/PRIVACY.md`}>
   <Fragment set:html={opener} />
   <div class="glance">
     <p class="label">At a glance</p>

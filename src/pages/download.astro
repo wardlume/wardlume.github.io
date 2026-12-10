@@ -61,9 +61,16 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
         <p class="muted small">Since 1.7.4, Wardlume updates itself: <b>Check for Updates…</b> in the menu bar installs the new version in the app. On 1.7.3 or older, update once with:</p>
         <Cmd lines={site.brew.upgrade} />
       </div>
-      <div class="card">
-        <h3>Not notarized (yet)</h3>
-        <p class="muted small">Wardlume is signed but not notarized by Apple yet, which is why the direct downloads need a one-time step. Homebrew avoids it entirely.</p>
+      <div class="card" id="open-anyway">
+        <h3>Not notarized (yet): Open Anyway</h3>
+        <p class="muted small">Wardlume is signed but not notarized by Apple yet, so macOS stops the first launch of a direct download. Homebrew avoids it entirely. Otherwise, once:</p>
+        <ol class="plain small muted">
+          <li>Open Wardlume, and click <b>Done</b> in the message that it can’t be verified.</li>
+          <li>Open <b>System Settings → Privacy &amp; Security</b> and scroll to <b>Security</b>.</li>
+          <li>Next to the message about Wardlume, click <b>Open Anyway</b>, then confirm with <b>Open Anyway</b> and your password or Touch ID.</li>
+        </ol>
+        <p class="muted small">If macOS says <b>“Wardlume is damaged”</b> instead, it isn’t: downloads that aren’t notarized are quarantined. Clear it once:</p>
+        <Cmd lines="xattr -dr com.apple.quarantine /Applications/Wardlume.app" />
       </div>
     </section>
   </div>

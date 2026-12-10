@@ -1,0 +1,23 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { remoteMarkdown } from '../lib/remote-md';
+import { site, pricing } from '../site.config';
+// Rendered from the public repo's REFUNDS.md at build time. Edit it in the app repo
+// (docs/public/REFUNDS.md), never here. Until the first release that syncs it, a
+// short summary from site.config stands in.
+const p = pricing.paid;
+let doc: { title: string; html: string } | null = null;
+try { doc = await remoteMarkdown('REFUNDS.md'); } catch { doc = null; }
+---
+<Prose title={doc?.title ?? 'Refund Policy'} eyebrow="Legal"
+  description={`Wardlume doesn't offer refunds; Dodo Payments decides refund requests. Try it free for ${p.trialHours} hours before you buy.`}
+  source={doc ? `${site.links.github}/blob/main/REFUNDS.md` : undefined}
+  noindex={pricing.mode !== 'paid'}>
+  {doc ? <Fragment set:html={doc.html} /> : (
+    <>
+      <p><strong>Wardlume doesn't offer refunds.</strong> Please use the {p.trialHours}-hour free trial to make sure Wardlume works for you before buying.</p>
+      <p>Dodo Payments sells Wardlume as our reseller, so any refund request is decided by Dodo Payments under its <a href="https://dodopayments.com/legal/buyer-terms">buyer terms</a>. Your rights under consumer law where you live still apply.</p>
+      <p>Charged twice by mistake? We'll have the extra charge refunded: reply to your purchase receipt, or write to us through the <a href="/support#contact">contact page</a> with the email you bought with.</p>
+    </>
+  )}
+</Prose>

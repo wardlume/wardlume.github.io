@@ -6,7 +6,7 @@ import FAQ from '../components/FAQ.astro';
 import SocialProof from '../components/SocialProof.astro';
 import Icon from '../components/Icon.astro';
 import Scene from '../components/Scene.astro';
-import { site } from '../site.config';
+import { site, pricing } from '../site.config';
 import { faq } from '../lib/faq';
 import { latestRelease, formatDate, totalDownloads } from '../lib/release';
 
@@ -14,11 +14,14 @@ const r = await latestRelease();
 const downloads = (await totalDownloads()) + site.downloads.extra;
 const showDownloads = site.downloads.show && downloads >= site.downloads.minimum;
 
-const offer = 'Free for personal use';
+const paid = pricing.mode === 'paid';
+const offer = paid
+  ? `${pricing.paid.trialHours}-hour free trial · ${pricing.paid.price} once, lifetime`
+  : 'Free for personal use';
 
 // The five questions that most often stand between a visitor and a download.
 // The full list lives on the Support page.
-const topFaq = faq.filter((f) => /lock screen|get stuck|Claude Code|safe\?|free\?/i.test(f.q));
+const topFaq = faq.filter((f) => /lock screen|get stuck|Claude Code|safe\?|cost|free\?/i.test(f.q));
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 const faqLd = {
@@ -63,7 +66,9 @@ const appleLogo = 'M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2
 <Base
   exactTitle
   title="Wardlume: lock your Mac's keyboard & mouse while AI agents run"
-  description="Free Mac app that locks your keyboard, mouse and trackpad while Claude Code, Codex or Cursor keep working in view. Unlock with Touch ID or Apple Watch."
+  description={paid
+    ? "Mac app that locks your keyboard, mouse and trackpad while Claude Code, Codex or Cursor keep working in view. Unlock with Touch ID or Apple Watch. Free trial."
+    : "Free Mac app that locks your keyboard, mouse and trackpad while Claude Code, Codex or Cursor keep working in view. Unlock with Touch ID or Apple Watch."}
   jsonLd={[faqLd]}
 >
   <!-- 1. Hero: promise, proof, download; the working demo on the right -->
@@ -210,7 +215,7 @@ const appleLogo = 'M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2
         <div class="card">
           <Icon name="wifi-off" />
           <h3>Your screen can’t leave your Mac</h3>
-          <p>macOS itself blocks Wardlume from the internet: it’s sandboxed with no network entitlement. Only a separate updater goes online, for signed updates. Check it yourself:</p>
+          <p>macOS itself blocks Wardlume from the internet: it’s sandboxed with no network entitlement. {paid ? 'Updates and license checks use small, separate helpers.' : 'Only a separate updater goes online, for signed updates.'} Check it yourself:</p>
           <Cmd lines="codesign -d --entitlements - /Applications/Wardlume.app" />
           <a class="more-link" href="/privacy">How to read the result <Icon name="arrow" size={14} /></a>
         </div>
@@ -241,13 +246,13 @@ const appleLogo = 'M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2
     <div class="container final">
       <div class="final-copy">
         <h2>Cast your first ward.</h2>
-        <p class="lead">Free for personal use. Ready in a minute: a guided setup asks for two permissions, no screen recording.</p>
+        <p class="lead">{paid ? `Try every feature free for ${pricing.paid.trialHours} hours. Then ${pricing.paid.price} once, for good.` : 'Free for personal use. Ready in a minute: a guided setup asks for two permissions, no screen recording.'}</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/download">
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d={appleLogo} /></svg>
             Download for Mac
           </a>
-          <a class="btn btn-ghost" href="/pricing">Support the project</a>
+          <a class="btn btn-ghost" href="/pricing">{paid ? 'See pricing' : 'Support the project'}</a>
         </div>
         {showDownloads && <SocialProof variant="inline" count={downloads} />}
       </div>

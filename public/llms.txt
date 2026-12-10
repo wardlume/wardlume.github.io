@@ -1,6 +1,6 @@
 # Wardlume
 
-> Wardlume is a free (for noncommercial use) macOS menu-bar app for "botsitting": it locks the keyboard, mouse, and trackpad behind an animated glass shield while the screen stays visible, so AI coding agents (Claude Code, Codex, Cursor) and other long-running work keep going in full view while you step away. Unlock with Touch ID, Apple Watch, or your password. Local-only: no network, analytics, or accounts.
+> Wardlume is a macOS menu-bar app for "botsitting": it locks the keyboard, mouse, and trackpad behind an animated glass shield while the screen stays visible, so AI coding agents (Claude Code, Codex, Cursor) and other long-running work keep going in full view while you step away. Unlock with Touch ID, Apple Watch, or your password. 48-hour free trial, then a one-time Wardlume Pro Lifetime license for up to 2 Macs. The app itself has no network access, analytics, or accounts; a separate sandboxed helper checks the license.
 
 - Requirements: macOS Tahoe 26+, Apple Silicon
 - Install: `brew tap arpitagarwal1301/tap && brew trust arpitagarwal1301/tap && brew install --cask wardlume`
@@ -12,7 +12,7 @@
 - [Docs](https://wardlume.shipronin.com/docs): setup, permissions, unlocking, automation, displays, reactions
 - [Safety guide](https://wardlume.shipronin.com/safety): every way out, what the ward blocks
 - [Support & contact](https://wardlume.shipronin.com/support): troubleshooting; email for licensing, press, and private questions ([contact](https://wardlume.shipronin.com/support#contact))
-- [Pricing](https://wardlume.shipronin.com/pricing): free for personal use; commercial licensing
+- [Pricing](https://wardlume.shipronin.com/pricing): free trial, Wardlume Pro Lifetime, Founder licenses for 1.x users
 - [Changelog](https://wardlume.shipronin.com/changelog) · [Roadmap](https://wardlume.shipronin.com/roadmap)
-- [Privacy](https://wardlume.shipronin.com/privacy) · [Terms](https://wardlume.shipronin.com/terms)
+- [Privacy](https://wardlume.shipronin.com/privacy) · [Terms](https://wardlume.shipronin.com/terms) · [Refunds](https://wardlume.shipronin.com/refunds)
 - [GitHub](https://github.com/arpitagarwal1301/wardlume): releases, issues, discussions

@@ -13,13 +13,13 @@ const r = await latestRelease();
 
   <div role="tabpanel" id="tab-brew" aria-labelledby="t-brew" class="panel">
     <Cmd lines={site.brew.install} />
-    <p class="small muted">Cleanest install: no “damaged” prompt, no quarantine cleanup. Homebrew 6+ asks you to trust a third‑party tap once; on older Homebrew skip the <code>brew trust</code> line. Update later with <code>{site.brew.upgrade}</code>.</p>
+    <p class="small muted">Cleanest install: no Gatekeeper prompt, no quarantine cleanup. Homebrew 6+ asks you to trust a third‑party tap once; on older Homebrew skip the <code>brew trust</code> line. Update later with <code>{site.brew.upgrade}</code>.</p>
   </div>
 
   <div role="tabpanel" id="tab-pkg" aria-labelledby="t-pkg" class="panel" hidden>
     <ol>
       <li>Download <a href={r.pkg?.url ?? site.links.releases}><b>{r.pkg?.name ?? 'the latest .pkg'}</b></a>{r.pkg && <span class="muted"> ({formatSize(r.pkg.size)})</span>}.</li>
-      <li>Open it. If macOS calls it “unidentified”, <b>right‑click → Open</b> (or System Settings → Privacy &amp; Security → <b>Open Anyway</b>) once.</li>
+      <li>Open it. If macOS blocks it, use <a href="#open-anyway"><b>Open Anyway</b></a> once.</li>
       <li>Click through the installer. Wardlume lands in Applications and opens normally.</li>
     </ol>
   </div>
@@ -27,9 +27,8 @@ const r = await latestRelease();
   <div role="tabpanel" id="tab-dmg" aria-labelledby="t-dmg" class="panel" hidden>
     <ol>
       <li>Download <a href={r.dmg?.url ?? site.links.releases}><b>{r.dmg?.name ?? 'the latest .dmg'}</b></a>{r.dmg && <span class="muted"> ({formatSize(r.dmg.size)})</span>} and drag <b>Wardlume</b> into Applications.</li>
-      <li>macOS will say <b>“Wardlume is damaged”</b>. It isn’t; unnotarized downloads are just quarantined. Clear it once:</li>
+      <li>Open Wardlume. If macOS blocks it, use <a href="#open-anyway"><b>Open Anyway</b></a> once.</li>
     </ol>
-    <Cmd lines="xattr -dr com.apple.quarantine /Applications/Wardlume.app" />
   </div>
 </div>
 

@@ -1,6 +1,7 @@
 ---
 import { site, pricing } from '../site.config';
-const sponsor = pricing.donate[0];
+const sponsor = pricing.mode === 'paid' ? undefined : pricing.donate[0];
+const buy = pricing.mode === 'paid' ? pricing.paid : undefined;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
   { href: '/#features', label: 'Features' },
@@ -36,7 +37,10 @@ const active = (href: string) => href !== '/#features' && path.startsWith(href);
           Sponsor
         </a>
       )}
-      <a class="btn btn-primary dl" href="/download">Download</a>
+      {buy && (
+        <a class="btn btn-primary buy" href="/pricing">Buy · {buy.price}</a>
+      )}
+      {!buy && <a class="btn btn-primary dl" href="/download">Download</a>}
       <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
       </button>
@@ -94,7 +98,7 @@ const active = (href: string) => href !== '/#features' && path.startsWith(href);
     color: var(--muted); background: none; border: 0; cursor: pointer;
   }
   .gh:hover, .theme:hover, .menu:hover { color: var(--text); background: var(--surface); }
-  .sponsor, .dl { min-height: 36px; padding: 8px 14px; font-size: 0.86rem; margin-left: 4px; }
+  .sponsor, .dl, .buy { min-height: 36px; padding: 8px 14px; font-size: 0.86rem; margin-left: 4px; }
   .sponsor { background: transparent; border-color: var(--border-strong); color: var(--text); }
   .sponsor:hover { background: var(--surface-2); }
   .sponsor .heart { color: #d4405f; }

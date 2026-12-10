@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import Email from '../components/Email.astro';
-import { site } from '../site.config';
+import { site, pricing } from '../site.config';
 import { faq } from '../lib/faq';
 
 // Fixes for the most common problems (same wording as before the redesign,
@@ -52,6 +52,9 @@ const questions = faq.filter((f) => !/get stuck|Apple Watch unlock/i.test(f.q));
           <Icon name="mail" />
           <div>
             <h3>Business &amp; licensing</h3>
+            {pricing.mode === 'paid' && !pricing.paid.checkoutURL && (
+              <p><b>Checkout opens with Wardlume 2.0.</b> Until it ships, the current download (1.9) is free. Write to me and I'll email you when the paid version is out.</p>
+            )}
             <p>Commercial licenses, press, partnerships, or anything private. No GitHub account needed. Write to <Email subject="Wardlume" class="addr" />; I usually reply within 2–3 business days.</p>
           </div>
           <Email subject="Wardlume" label="Email me →" class="go" />

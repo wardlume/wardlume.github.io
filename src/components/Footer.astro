@@ -20,11 +20,12 @@ const cols = [
     { href: '/blog', label: 'Blog' },
     { href: site.links.github, label: 'GitHub' },
     { href: site.links.permissionPilot, label: 'PermissionPilot' },
-    { href: pricing.donate[0].href, label: 'Sponsor' },
+    ...(pricing.mode === 'free' ? [{ href: pricing.donate[0].href, label: 'Sponsor' }] : []),
   ]},
   { title: 'Legal', links: [
     { href: '/privacy', label: 'Privacy' },
     { href: '/terms', label: 'Terms' },
+    ...(pricing.mode === 'paid' ? [{ href: '/refunds', label: 'Refunds' }] : []),
     { href: `https://github.com/${site.repo}/blob/main/LICENSE`, label: 'License' },
   ]},
 ];
@@ -34,7 +35,7 @@ const cols = [
     <div class="top">
       <div class="about">
         <a class="brand" href="/"><img src="/img/icon-512.png" alt="" width="26" height="26" /> {site.name}</a>
-        <p class="muted small">A botsitting ward for your Mac. Local-only: no servers, no analytics, no accounts in the app.</p>
+        <p class="muted small">A botsitting ward for your Mac. No analytics, no accounts, and the app itself can’t reach the internet.</p>
       </div>
       {cols.map((c) => (
         <div>
