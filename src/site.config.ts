@@ -85,7 +85,7 @@ export const pricing: {
     features: string[];
   };
 } = {
-  mode: 'free',
+  mode: 'paid',
   donate: [
     {
       label: 'Sponsor on GitHub',
