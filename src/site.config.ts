@@ -47,7 +47,9 @@ export const site = {
   // Homebrew, in-app updates), refreshed hourly. `extra` is for copies shared outside GitHub; only add an
   // accurate, documented number. `variant` is the hero style: 'laurel' (award
   // badge), 'count' (big centered number) or 'inline' (one quiet line).
-  downloads: { show: true, variant: 'laurel' as 'inline' | 'count' | 'laurel', extra: 0, minimum: 1 },
+  // extra: 1.x downloads (v1.0.0–v1.9.0), frozen when those public releases were removed on
+  // 2026-12-11. GitHub's total was 175 on 2026-12-10 09:26 UTC (deploy log), before 2.0 existed.
+  downloads: { show: true, variant: 'laurel' as 'inline' | 'count' | 'laurel', extra: 175, minimum: 1 },
 
   // Search engine ownership tokens (Google Search Console / Bing Webmaster Tools).
   // Paste the content="…" value of each verification meta tag here.
