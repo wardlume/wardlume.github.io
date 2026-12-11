@@ -54,9 +54,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ASTRO_TELEMETRY_DISABLED: 1
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          include-hidden-files: true   # keep dist/.nojekyll, as v3 did
 
   deploy:
     needs: build
@@ -66,7 +67,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Tell IndexNow search engines (Bing & co.) the pages changed.
   # Skipped on the scheduled rebuilds, which are mostly download-count refreshes.
