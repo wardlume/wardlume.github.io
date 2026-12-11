@@ -102,11 +102,36 @@ const jsonLd = [appLd, siteLd, orgLd, ...extraLd];
       } catch {}
     </script>
     {site.analytics.goatcounter && (
+      <script is:inline>
+        // Names the clicks that matter, so GoatCounter (count.js binds every
+        // [data-goatcounter-click] on DOMContentLoaded, after this listener) reports them as events.
+        // Cookieless: an event is just a name and the page it happened on.
+        document.addEventListener('DOMContentLoaded', () => {
+          const slug = (p) => p.replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home';
+          const page = slug(location.pathname);
+          const tag = (el, name) => { if (!el.hasAttribute('data-goatcounter-click')) el.setAttribute('data-goatcounter-click', name); };
+          document.querySelectorAll('a[href]:not(.skip)').forEach((a) => {
+            const u = new URL(a.href, location.href);
+            if (u.protocol === 'mailto:') return tag(a, 'email');
+            if (u.hostname === 'checkout.dodopayments.com') return tag(a, `buy-from-${page}`);
+            const file = u.pathname.match(/\/releases\/download\/[^/]+\/[^/]+\.(pkg|dmg|zip)$/);
+            if (file) return tag(a, `download-${file[1]}-from-${page}`);
+            if (u.host !== location.host) return tag(a, `out-${u.hostname.replace(/^www\./, '')}`);
+            if (u.pathname === location.pathname && u.hash) return tag(a, `jump-${u.hash.slice(1)}-from-${page}`);
+            if (a.classList.contains('btn')) tag(a, `cta-${slug(u.pathname)}-from-${page}`);
+          });
+          document.querySelectorAll('button[data-copy]').forEach((b) => {
+            const cmd = b.dataset.copy || '';
+            tag(b, `copy-${/brew install/.test(cmd) ? 'brew-install' : /brew/.test(cmd) ? 'brew' : /xattr/.test(cmd) ? 'xattr' : /codesign/.test(cmd) ? 'codesign' : 'other'}-from-${page}`);
+          });
+          document.querySelectorAll('[role="tab"][id]').forEach((t) => tag(t, `tab-${t.id.replace(/^t-/, '')}-from-${page}`));
+        });
+      </script>
       <script
         is:inline
         data-goatcounter={`https://${site.analytics.goatcounter}.goatcounter.com/count`}
         async
-        src="//gc.zgo.at/count.js"
+        src="https://gc.zgo.at/count.js"
       />
     )}
   </head>
