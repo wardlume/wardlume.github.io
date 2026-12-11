@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import { faqGroups } from '../lib/faq';
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGroups.flatMap((g) => g.items).map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+  })),
+};
+---
+<Base title="FAQ" description="Answers about Wardlume: getting unstuck, how the ward works, privacy and safety, and installing or uninstalling." jsonLd={[faqLd]}>
+  <div class="container page">
+    <header class="intro">
+      <span class="eyebrow">FAQ</span>
+      <h1>Questions, answered.</h1>
+      <p class="lead">Buying questions are on <a href="/pricing">Pricing</a>. Didn’t find yours? <a href="/support">Get in touch</a>.</p>
+      <nav class="jump" aria-label="FAQ sections">
+        {faqGroups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+      </nav>
+    </header>
+
+    {faqGroups.map((g) => (
+      <section class="group" id={g.id}>
+        <h2>{g.title}</h2>
+        <FAQ items={g.items} />
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 56px; padding-bottom: 72px; }
+  .intro { max-width: 640px; margin-bottom: 16px; }
+  .intro .lead { margin-bottom: 20px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a { padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.88rem; color: var(--muted); }
+  .jump a:hover { color: var(--text); background: var(--surface); text-decoration: none; }
+  .group { margin-top: 48px; display: grid; gap: 16px; scroll-margin-top: 96px; }
+  @media (min-width: 960px) { .group { grid-template-columns: 4fr 7fr; gap: 56px; margin-top: 72px; } .group h2 { position: sticky; top: 104px; align-self: start; } }
+  .group h2 { margin: 0; font-size: 1.5rem; }
+  .group :global(kbd) { font: 600 0.8em var(--mono); background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 0.05em 0.35em; }
+</style>

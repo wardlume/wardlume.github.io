@@ -7,12 +7,13 @@
 - Default shortcuts: ⌘⇧L activate, ⌘⇧U unlock. ⌘⌥Esc (Force Quit) always works.
 
 ## Pages
-- [Home](https://wardlume.shipronin.com/): overview, features, FAQ
+- [Home](https://wardlume.shipronin.com/): overview, features, pricing
 - [Download](https://wardlume.shipronin.com/download): latest version, install methods, checksums
 - [Docs](https://wardlume.shipronin.com/docs): setup, permissions, unlocking, automation, displays, reactions
 - [Safety guide](https://wardlume.shipronin.com/safety): every way out, what the ward blocks
-- [Support & contact](https://wardlume.shipronin.com/support): troubleshooting; email for licensing, press, and private questions ([contact](https://wardlume.shipronin.com/support#contact))
+- [FAQ](https://wardlume.shipronin.com/faq): troubleshooting, how it works, privacy and safety, install and uninstall
+- [Support & contact](https://wardlume.shipronin.com/support): bug reports, Discussions, and email for licensing, press, and private questions
 - [Pricing](https://wardlume.shipronin.com/pricing): free trial, Wardlume Pro Lifetime, Founder licenses for 1.x users
-- [Changelog](https://wardlume.shipronin.com/changelog) · [Roadmap](https://wardlume.shipronin.com/roadmap)
+- [Changelog](https://wardlume.shipronin.com/changelog)
 - [Privacy](https://wardlume.shipronin.com/privacy) · [Terms](https://wardlume.shipronin.com/terms) · [Refunds](https://wardlume.shipronin.com/refunds)
 - [GitHub](https://github.com/arpitagarwal1301/wardlume): releases, issues, discussions

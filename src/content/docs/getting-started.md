@@ -4,7 +4,7 @@ description: Install Wardlume, finish the guided setup, and cast your first ward
 order: 1
 icon: rocket
 summary:
-  - "Install with Homebrew or the .pkg, then grant Accessibility and Input Monitoring in the setup window."
+  - "Install from the Download page, then grant Accessibility and Input Monitoring in the setup window."
   - "Press ⌘⇧L to cast the ward; your Mac stays awake behind it."
   - "Unlock with Touch ID, Apple Watch or your password. ⌘⌥Esc → Force Quit always gets you out."
 ---
@@ -13,15 +13,7 @@ Wardlume is a menu-bar app that locks your Mac's keyboard, mouse, and trackpad b
 
 ## 1. Install
 
-The cleanest way is Homebrew:
-
-```sh
-brew tap arpitagarwal1301/tap
-brew trust arpitagarwal1301/tap
-brew install --cask wardlume
-```
-
-Prefer a regular download? See [Download](/download) for the `.pkg` and `.dmg`.
+Get the installer from the [Download](/download) page and open it. The page also has the `.dmg` and the Homebrew command.
 
 ## 2. Finish the guided setup
 

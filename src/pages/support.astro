@@ -1,44 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import Email from '../components/Email.astro';
 import { site, pricing } from '../site.config';
-import { faq } from '../lib/faq';
-
-// Fixes for the most common problems (same wording as before the redesign,
-// with the FAQ's extra details folded in so nothing is said twice).
-const fixes = [
-  {
-    q: 'I’m stuck behind the ward',
-    a: 'Press your unlock shortcut (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>U</kbd> by default) and use Touch ID, your Apple Watch, or your password. As a last resort, <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Esc</kbd> → Force Quit Wardlume always works; macOS reserves it, so no app can block it. You can also enable an emergency‑exit key.',
-    link: { href: '/safety', label: 'Safety guide' },
-  },
-  {
-    q: 'The setup window opens instead of the ward',
-    a: 'Wardlume won’t cast a ward while a permission is missing, so it reopens the guided setup instead. macOS sometimes revokes permissions after an update: re-grant them in the setup window (or <b>System Settings → Privacy &amp; Security</b>), then use <b>Quit &amp; Reopen</b> when asked.',
-    link: { href: '/docs/permissions', label: 'Permissions guide' },
-  },
-  {
-    q: 'Apple Watch unlock doesn’t work',
-    a: 'Open <b>Settings → Lock &amp; unlock → Unlock with Apple Watch</b> and follow the setup steps. Your watch must be on your wrist, unlocked, have a passcode, be signed in to the same Apple Account, and be enabled in <b>System Settings → Touch ID &amp; Password</b>. Then use <b>Send test to watch</b>.',
-    link: { href: '/docs/unlocking', label: 'Unlocking guide' },
-  },
-  {
-    q: 'macOS says “Wardlume is damaged”',
-    a: 'It isn’t; unnotarized downloads are quarantined. Install with Homebrew instead, or clear the flag once:',
-    cmd: 'xattr -dr com.apple.quarantine /Applications/Wardlume.app',
-  },
-  {
-    q: '“The ward used Clear glass”',
-    a: 'You picked Live glass, but Screen Recording is off (or was turned off while you were away). The ward used the see-through Clear glass instead and stayed locked. Turn it back on in <b>System Settings → Privacy &amp; Security → Screen Recording</b>, or pick Clear glass in <b>Settings → Overview → Ward look</b>. On Wardlume 1.8 or earlier this showed as a “Ward Deactivated” alert.',
-  },
-];
-
-// The full FAQ, minus the two questions the fixes above already answer.
-const questions = faq.filter((f) => !/get stuck|Apple Watch unlock/i.test(f.q));
 ---
-<Base title="Support & contact" description="Get help with Wardlume or get in touch: quick fixes for common issues, and email for licensing, press, and private questions.">
+<Base title="Support & contact" description="Get help with Wardlume or get in touch: report a bug, ask in Discussions, or email for licensing, press and private questions.">
   <div class="container page">
     <header class="intro">
       <span class="eyebrow">Support &amp; contact</span>
@@ -47,6 +13,14 @@ const questions = faq.filter((f) => !/get stuck|Apple Watch unlock/i.test(f.q));
     </header>
 
     <ul id="contact" class="paths">
+      <li>
+        <Icon name="book" />
+        <div>
+          <h3>FAQ &amp; docs</h3>
+          <p>Most problems have a quick fix in the <a href="/faq#troubleshooting">FAQ</a>. How-tos for setup, unlocking and automation are in the <a href="/docs">docs</a>.</p>
+        </div>
+        <a class="go" href="/faq">Read the FAQ →</a>
+      </li>
       {site.contactEmail && (
         <li>
           <Icon name="mail" />
@@ -76,31 +50,7 @@ const questions = faq.filter((f) => !/get stuck|Apple Watch unlock/i.test(f.q));
         </div>
         <a class="go" href={site.links.discussions}>Start a discussion →</a>
       </li>
-      <li>
-        <Icon name="book" />
-        <div>
-          <h3>Docs</h3>
-          <p>Looking for how-tos? The docs cover setup, unlocking, automation, displays, and reactions.</p>
-        </div>
-        <a class="go" href="/docs">Read the docs →</a>
-      </li>
     </ul>
-
-    <section class="fixes">
-      <div class="head">
-        <span class="eyebrow">Before you write in</span>
-        <h2>These fix most problems.</h2>
-      </div>
-      <FAQ items={fixes} />
-    </section>
-
-    <section class="fixes">
-      <div class="head">
-        <span class="eyebrow">FAQ</span>
-        <h2>Frequently asked.</h2>
-      </div>
-      <FAQ items={questions} />
-    </section>
   </div>
 </Base>
 
@@ -123,11 +73,4 @@ const questions = faq.filter((f) => !/get stuck|Apple Watch unlock/i.test(f.q));
   .paths p { margin: 0; color: var(--muted); font-size: 0.92rem; }
   .paths :global(.addr) { font-weight: 600; white-space: nowrap; color: var(--text); }
   .paths .go, .paths :global(a.go) { font-weight: 600; font-size: 0.92rem; white-space: nowrap; color: var(--accent); }
-
-  .fixes { margin-top: 64px; display: grid; gap: 24px; }
-  @media (min-width: 960px) { .fixes { grid-template-columns: 4fr 7fr; gap: 56px; margin-top: 88px; } .fixes .head { position: sticky; top: 104px; align-self: start; } }
-  .fixes .head { margin-bottom: 0; }
-  .fixes + .fixes { margin-top: 56px; }
-  .fixes .head p { margin: 8px 0 0; }
-  .fixes :global(kbd) { font: 600 0.8em var(--mono); background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 0.05em 0.35em; }
 </style>

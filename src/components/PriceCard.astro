@@ -1,0 +1,59 @@
+---
+// The Wardlume Pro offer, shared by the home page and /pricing. Paid mode only.
+// Same two buttons as the home hero: free trial first, Buy now beside it.
+import Icon from './Icon.astro';
+import { pricing } from '../site.config';
+const p = pricing.paid;
+const buyHref = p.checkoutURL || '/support#contact';
+const included = [
+  'Every feature, Apple Watch unlock included',
+  `Use it on up to ${p.macs} Macs`,
+  'All future updates',
+  'Pay once, no subscription',
+  'No account needed',
+];
+---
+<div class="price-card">
+  <div class="offer">
+    <div class="name">
+      <img src="/img/icon-512.png" alt="" width="52" height="52" />
+      <div>
+        <h3>{p.product}</h3>
+        {p.saleLabel && <span class="intro">{p.saleLabel}</span>}
+      </div>
+    </div>
+    <p class="price">
+      <span>{p.price}</span>
+      {p.listPrice && <s aria-label={`was ${p.listPrice}`}>{p.listPrice}</s>}
+    </p>
+    <p class="once">One-time purchase. Free for {p.trialHours} hours first.</p>
+    <div class="buttons">
+      <a class="btn btn-primary btn-pill" href="/download">Download free trial</a>
+      <a class="btn btn-ghost btn-pill" href={buyHref}>Buy now</a>
+    </div>
+    <p class="secure">Secure checkout by Dodo Payments</p>
+  </div>
+  <ul class="included">
+    {included.map((t) => <li><Icon name="check" size={18} />{t}</li>)}
+  </ul>
+</div>
+
+<style>
+  .price-card { max-width: 1000px; margin: 0 auto; display: grid; gap: 36px; align-items: center; background: var(--bg-2); border-radius: 28px; padding: clamp(28px, 5vw, 48px); }
+  @media (min-width: 860px) { .price-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding-left: 56px; } }
+  .name { display: flex; align-items: center; gap: 14px; }
+  .name img { border-radius: 12px; }
+  h3 { margin: 0; font-size: 1.45rem; letter-spacing: -0.015em; }
+  .intro { display: inline-block; margin-top: 5px; padding: 3px 10px; border-radius: 980px; background: var(--accent-soft); color: var(--accent-2); font-size: 0.74rem; font-weight: 600; }
+  .price { margin: 28px 0 0; display: flex; align-items: baseline; gap: 12px; }
+  .price span { font-size: clamp(3rem, 6vw, 3.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  .price s { font-size: 1.5rem; color: var(--faint); }
+  .once { margin: 8px 0 0; font-size: 0.95rem; color: var(--muted); }
+  .buttons { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .secure { margin: 16px 0 0; font-size: 0.8rem; color: var(--faint); }
+  @media (max-width: 519px) { .buttons .btn { flex: 1 1 100%; justify-content: center; } }
+  .included { list-style: none; margin: 0; padding: 8px 28px; background: var(--surface); border-radius: 20px; }
+  .included li { display: flex; align-items: center; gap: 12px; padding: 14px 0; font-size: 1rem; }
+  .included li + li { border-top: 1px solid var(--border); }
+  .included :global(.icon) { flex: none; color: var(--accent); }
+</style>

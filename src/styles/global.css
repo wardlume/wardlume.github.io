@@ -1,7 +1,8 @@
 /* Wardlume site — design tokens.
    Warm light by default ("paper"), warm dark only when the visitor picks it
-   (header toggle → data-theme="dark"). Headings in Newsreader (self-hosted),
-   body in the system font (SF on a Mac), commands in the system mono. */
+   (header toggle → data-theme="dark"). Two type styles only: Newsreader
+   (self-hosted) for h1/h2, the system font (SF on a Mac) for everything
+   else, and the system mono only for commands and terminals. */
 :root {
   --bg: #f8f5ef;
   --bg-2: #f1ece3;
@@ -22,8 +23,8 @@
   --danger: #c8372f;
   --glass: linear-gradient(135deg, rgba(23, 128, 90, 0.07), rgba(23, 128, 90, 0.015));
   --shadow: 0 1px 2px rgba(48, 38, 24, 0.06), 0 18px 40px -22px rgba(48, 38, 24, 0.35);
-  --radius: 14px;
-  --radius-sm: 9px;
+  --radius: 22px;
+  --radius-sm: 12px;
   --max: 1200px;
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Newsreader Variable', 'Newsreader', 'Iowan Old Style', Georgia, serif;
@@ -71,10 +72,9 @@ code, kbd, pre { font-family: var(--mono); }
 ::selection { background: var(--accent-soft); }
 h1, h2, h3 { line-height: 1.12; margin: 0 0 0.5em; }
 h1, h2 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.018em; font-optical-sizing: auto; }
-h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1.04; }
-h2 { font-size: clamp(1.9rem, 3.4vw, 2.85rem); }
-h3 { font-size: 1.08rem; font-weight: 640; letter-spacing: -0.005em; }
-h1 em, h2 em { font-style: italic; font-weight: 480; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1.03; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1.07; }
+h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; }
 p { margin: 0 0 1em; }
 
 .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
@@ -86,8 +86,8 @@ p { margin: 0 0 1em; }
 .band { background: var(--bg-2); }
 .eyebrow {
   display: inline-block;
-  font: 600 0.72rem/1 var(--mono);
-  letter-spacing: 0.12em;
+  font: 600 0.78rem/1 var(--font);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 16px;
@@ -127,6 +127,10 @@ p { margin: 0 0 1em; }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
 .btn-ghost:hover { background: var(--surface-2); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-pill { border-radius: 980px; padding: 13px 26px; font-weight: 500; font-size: 1rem; }
+.link-more { font-weight: 500; }
+.btn-pill.btn-ghost { background: var(--surface); }
+.btn-pill.btn-ghost:hover { background: var(--surface-2); }
 .link-arrow { font-weight: 600; }
 
 /* Cards: quiet surfaces with a hairline, no glow. */

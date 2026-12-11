@@ -1,67 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-import GlassDemo from '../components/GlassDemo.astro';
-import Cmd from '../components/Cmd.astro';
-import FAQ from '../components/FAQ.astro';
-import SocialProof from '../components/SocialProof.astro';
 import Icon from '../components/Icon.astro';
-import Scene from '../components/Scene.astro';
+import UseCaseArt from '../components/UseCaseArt.astro';
+import GlassDemo from '../components/GlassDemo.astro';
+import PriceCard from '../components/PriceCard.astro';
+import SocialProof from '../components/SocialProof.astro';
 import { site, pricing } from '../site.config';
-import { faq } from '../lib/faq';
-import { latestRelease, formatDate, totalDownloads } from '../lib/release';
+import { releases } from '../lib/changelog';
+import { totalDownloads } from '../lib/release';
 
-const r = await latestRelease();
+const paid = pricing.mode === 'paid';
+const p = pricing.paid;
+const buyHref = p.checkoutURL || '/support#contact';
 const downloads = (await totalDownloads()) + site.downloads.extra;
 const showDownloads = site.downloads.show && downloads >= site.downloads.minimum;
 
-const paid = pricing.mode === 'paid';
-const offer = paid
-  ? `${pricing.paid.trialHours}-hour free trial · ${pricing.paid.price} once, lifetime`
-  : 'Free for personal use';
+// Release history from the public changelog: the total, the first release,
+// and the newest feature releases (x.y.0) as milestones.
+const all = await releases();
+const first = all.at(-1);
+const since = first ? new Date(first.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+const milestones = all.filter((r) => /\.0$/.test(r.version)).slice(0, 5);
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-// The five questions that most often stand between a visitor and a download.
-// The full list lives on the Support page.
-const topFaq = faq.filter((f) => /lock screen|get stuck|Claude Code|safe\?|cost|free\?/i.test(f.q));
-
-const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: topFaq.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
-  })),
-};
-
-// Playful scenarios, not testimonials.
-const scenes = [
-  { scene: 'cat', q: 'The cat walked across the keyboard and approved the migration.', who: 'a cat, probably' },
-  { scene: 'cafe', q: 'Someone at the café typed “hello?” into my agent’s prompt.', who: 'shared table, Tuesday' },
-  { scene: 'kid', q: 'My kid pressed Escape. Forty minutes of work, gone.', who: 'every parent who codes' },
-  { scene: 'brush', q: 'I brushed the trackpad and pasted my clipboard into prod.', who: 'a sleeve, allegedly' },
-  { scene: 'sleep', q: 'My Mac fell asleep and took the training run with it.', who: 'hour three of five' },
-  { scene: 'coworker', q: 'A coworker “just checked something” on my laptop.', who: 'open-plan office' },
-] as const;
-
+// Why not just lock the screen? [feature, Wardlume, lock screen]
 const compare = [
   ['Screen stays visible', true, false],
   ['Agents keep working in view', true, false],
   ['Mac stays awake', true, false],
   ['Reacts when someone touches it', true, false],
   ['Blocks keyboard, mouse & gestures', true, true],
-];
-
-const extras = [
-  { icon: 'camera', title: 'Intruder photo', text: 'Optional, off by default' },
-  { icon: 'eye', title: 'Keeps Mac awake', text: 'No idle sleep while warded' },
-  { icon: 'timer', title: 'Auto-ward', text: 'After 1–15 idle minutes' },
-  { icon: 'monitor', title: 'Every display', text: 'Unplugging never unlocks' },
-  { icon: 'key', title: 'Your shortcuts', text: 'Remap lock and unlock' },
-  { icon: 'wifi-off', title: 'Local only', text: 'No accounts, no analytics' },
 ] as const;
 
-const appleLogo = 'M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-4ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z';
+const useCases = [
+  { name: 'cafe', title: 'The café', text: 'A stranger’s “hello?” never reaches your agent.', bg: '#f4ede3' },
+  { name: 'cat', title: 'The cat', text: 'Paws on the keyboard can’t approve a migration.', bg: '#e6f2eb' },
+  { name: 'kids', title: 'The kids', text: 'Escape does nothing. The run carries on.', bg: '#eceef8' },
+  { name: 'office', title: 'The office', text: 'Nobody “just checks something” on your Mac.', bg: '#f6ecee' },
+] as const;
 ---
 <Base
   exactTitle
@@ -69,304 +45,274 @@ const appleLogo = 'M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2
   description={paid
     ? "Mac app that locks your keyboard, mouse and trackpad while Claude Code, Codex or Cursor keep working in view. Unlock with Touch ID or Apple Watch. Free trial."
     : "Free Mac app that locks your keyboard, mouse and trackpad while Claude Code, Codex or Cursor keep working in view. Unlock with Touch ID or Apple Watch."}
-  jsonLd={[faqLd]}
 >
-  <!-- 1. Hero: promise, proof, download; the working demo on the right -->
-  <section class="hero">
-    <div class="container split middle">
-      <div class="hero-copy">
-        <div class="chips">
-          <a class="release" href="/changelog">
-            <span class="tag">New in v{r.version}</span> {site.banner.latest} <Icon name="arrow" size={14} />
-          </a>
-          <a class="release" href={site.banner.always.href}>
-            <span class="tag soft"><Icon name={site.banner.always.icon} size={13} /></span> {site.banner.always.text} <span class="since">· since {site.banner.always.since}</span> <Icon name="arrow" size={14} />
-          </a>
-        </div>
-        <h1>Lock the input.<br />Keep the work <em class="nowrap">in view.</em></h1>
-        <p class="lead">A glass ward over your Mac while Claude Code, Codex or Cursor keep working. Keys, clicks and gestures are blocked; Touch ID or your Apple Watch lets you back in.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/download">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d={appleLogo} /></svg>
-            Download for Mac
-          </a>
-          <a class="btn btn-ghost brew-btn" href="#install">Install with Homebrew</a>
-        </div>
-        <div class="hero-proof">
-          {showDownloads && <SocialProof variant={site.downloads.variant} count={downloads} />}
-          <p class="meta">{offer}<br />{site.requirements}{r.date && <><br />v{r.version}, {formatDate(r.date)}</>}</p>
-        </div>
+  <!-- Hero: copy left, product right -->
+  <section class="hero container">
+    <div class="hero-copy">
+      <a class="chip" href="/docs/unlocking#apple-watch">
+        <span class="chip-icon"><Icon name="watch" size={16} /></span>
+        Unlock with your Apple Watch ›
+      </a>
+      <h1>Lock the input.<br />Keep the work in&nbsp;view.</h1>
+      <p class="lead">A glass shield for your Mac while your AI agents keep working. Nobody can touch it but you.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-pill" href="/download">{paid ? 'Download free trial' : 'Download for Mac'}</a>
+        {paid && <a class="btn btn-ghost btn-pill" href={buyHref}>Buy now</a>}
       </div>
-      <div class="hero-demo">
-        <GlassDemo />
+      <p class="fine">{paid ? `Free for ${p.trialHours} hours, then ${p.price} to keep it.` : 'Free for personal use.'}</p>
+      {showDownloads && <div class="hero-proof"><SocialProof variant={site.downloads.variant} count={downloads} /></div>}
+    </div>
+
+    <!-- The working demo: click Activate Ward, then try to type -->
+    <div class="shot">
+      <GlassDemo />
+      <div class="watch" aria-hidden="true">
+        <Icon name="lock" size={30} />
+        <b>Wardlume</b>
+        <span>Double-press<br />to unlock</span>
       </div>
     </div>
   </section>
 
-  <!-- 2. The pain, in one glance -->
-  <section class="section scenes-section">
-    <div class="container">
-      <div class="head center-head">
-        <span class="eyebrow">Things you won’t say again</span>
-        <h2>You’ve lived at least one of these.</h2>
+  <!-- Use cases -->
+  <section class="section-gap container">
+    <h2 class="center">For every time you step away.</h2>
+    <p class="sub center">Whoever comes by, the work keeps going.</p>
+    <ul class="cases">
+      {useCases.map((u) => (
+        <li>
+          <div class="case-art" style={`background:${u.bg}`}><UseCaseArt name={u.name} /></div>
+          <div class="case-text"><b>{u.title}</b><span>{u.text}</span></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Why not the lock screen -->
+  <section class="section-gap container why" id="why">
+    <div>
+      <h2>Your screen stays on.<br /><span class="dim">Your input doesn’t.</span></h2>
+      <p class="sub">The lock screen hides your work and lets your Mac sleep. Wardlume blocks only the hands.</p>
+    </div>
+    <div class="table-card">
+      <table class="cmp">
+        <thead><tr><th><span class="sr">Feature</span></th><th class="us">Wardlume</th><th>Lock screen</th></tr></thead>
+        <tbody>
+          {compare.map(([label, a, b]) => (
+            <tr>
+              <td>{label}</td>
+              <td class="yes">{a ? <Icon name="check" size={18} label="Yes" /> : <span aria-label="No">—</span>}</td>
+              <td class={b ? 'yes dim' : 'no'}>{b ? <Icon name="check" size={18} label="Yes" /> : <span aria-label="No">—</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section-gap container">
+    <h2 id="features" class="anchor">Made for stepping away.</h2>
+    <div class="bento">
+      <div class="tile reactions">
+        <img src="/img/reaction-wizard.jpg" alt="Wizard reaction pack: a glowering wizard" loading="lazy" width="1200" height="686" />
+        <div class="overlay">
+          <h3>Reactions</h3>
+          <p>A wizard, a grumpy old man, or your own image and sound.</p>
+        </div>
       </div>
-      <ul class="scenes">
-        {scenes.map((s) => (
+      <div class="tile">
+        <div class="vis tall"><div class="watch-face"><Icon name="lock" size={26} /><b>Unlocked</b></div></div>
+        <h3>Apple Watch unlock</h3>
+        <p>Double-press the side button and you’re in.</p>
+      </div>
+      <div class="tile">
+        <div class="vis tall"><div class="polaroid"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" /><path d="M3 24c1-6 4.5-9 9-9s8 3 9 9z" /></svg></div></div></div>
+        <h3>Intruder photo</h3>
+        <p>See who tried to get in. Optional.</p>
+      </div>
+      <div class="tile">
+        <div class="vis">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="track" /><circle cx="50" cy="50" r="40" class="fill" /><text x="50" y="57" text-anchor="middle">5m</text></svg>
+        </div>
+        <h3>Auto-ward</h3>
+        <p>Locks itself when you go idle.</p>
+      </div>
+      <div class="tile">
+        <div class="vis"><span class="mon big"></span><span class="mon"></span></div>
+        <h3>Every display</h3>
+        <p>Unplugging a monitor never unlocks.</p>
+      </div>
+      <div class="tile">
+        <div class="vis"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd></div>
+        <h3>One shortcut</h3>
+        <p>Lock from anywhere. Remap it anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section-gap container center privacy">
+    <Icon name="shield" size={44} />
+    <h2>Private by design.</h2>
+    <p class="sub">Wardlume can’t reach the internet; macOS enforces it. No accounts, no analytics. And Touch ID, your Apple Watch or Force Quit always get you back.</p>
+    <p class="links"><a href="/privacy">Privacy ›</a><a href="/safety">Safety guide ›</a></p>
+  </section>
+
+  <!-- Release history -->
+  {all.length > 0 && (
+    <section class="section-gap container center history">
+      <h2>{all.length} releases since {since}.</h2>
+      <p class="sub">Shipped one careful step at a time, and still going.</p>
+      <ol class="timeline">
+        {milestones.map((r) => (
           <li>
-            <div class="art"><Scene name={s.scene} label={s.q} /></div>
-            <blockquote>{s.q}</blockquote>
-            <span class="who">— {s.who}</span>
+            <span class="dot"></span>
+            <b>{r.version.replace(/\.0$/, '')}</b>
+            <span class="t">{r.title}</span>
+            <span class="d">{fmt(r.date)}</span>
           </li>
         ))}
-      </ul>
-      <div class="mid-cta">
-        <a class="btn btn-primary" href="/download">Make it the last time <Icon name="arrow" size={16} /></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. How it works -->
-  <section class="section band" id="how-it-works">
-    <div class="container">
-      <div class="head">
-        <span class="eyebrow">How it works</span>
-        <h2>One shortcut in. Touch&nbsp;ID out.</h2>
-      </div>
-      <ol class="steps">
-        <li>
-          <span class="step-key"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd></span>
-          <h3>Lock</h3>
-          <p>From anywhere, even inside your editor.</p>
-        </li>
-        <li>
-          <span class="step-key"><Icon name="walk" /></span>
-          <h3>Step away</h3>
-          <p>Input blocked on every display. Screen stays on.</p>
-        </li>
-        <li>
-          <span class="step-key"><Icon name="fingerprint" /><Icon name="watch" /></span>
-          <h3>Unlock</h3>
-          <p>Touch ID, Apple Watch or your password.</p>
-        </li>
       </ol>
-    </div>
-  </section>
+      <p class="links"><a href="/changelog">Full changelog ›</a></p>
+    </section>
+  )}
 
-  <!-- 4. Why not just lock the screen? -->
-  <section class="section" id="features">
-    <div class="container split middle">
-      <div class="head">
-        <span class="eyebrow">Why not just lock the screen?</span>
-        <h2>Your screen stays on. Your input doesn’t.</h2>
-        <p class="lead">The lock screen hides your work and lets your Mac sleep. Wardlume blocks only the hands, behind see-through Clear glass that needs no screen recording.</p>
-      </div>
-      <div class="table-card">
-        <table class="compare">
-          <thead><tr><th><span class="sr">Feature</span></th><th>Wardlume</th><th>Lock screen</th></tr></thead>
-          <tbody>
-            {compare.map(([label, a, b]) => (
-              <tr>
-                <td>{label}</td>
-                <td class={a ? 'yes' : 'no'}>{a ? <Icon name="check" size={18} label="Yes" /> : <span aria-label="No">—</span>}</td>
-                <td class={b ? 'yes dim' : 'no'}>{b ? <Icon name="check" size={18} label="Yes" /> : <span aria-label="No">—</span>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Reactions: the fun part, image first -->
-  <section class="section band">
-    <div class="container split middle">
-      <div class="head">
-        <span class="eyebrow">Reactions</span>
-        <h2>A little mischief for whoever touches it.</h2>
-        <p class="lead">Wizard, Grumpy Old Man, Silent Professional, or your own image and sound.</p>
-      </div>
-      <div class="reactions">
-        <figure><img src="/img/reaction-wizard.jpg" alt="Wizard reaction pack: a glowering wizard" loading="lazy" width="1200" height="686" /><figcaption>Wizard</figcaption></figure>
-        <figure><img src="/img/reaction-grumpyOldMan.jpg" alt="Grumpy Old Man reaction pack: a stern stare" loading="lazy" width="1200" height="686" /><figcaption>Grumpy Old Man</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Also included -->
-  <section class="section-sm">
-    <div class="container">
-      <p class="eyebrow strip-label">Also included</p>
-      <ul class="extras">
-        {extras.map((f) => (
-          <li><Icon name={f.icon} /><b>{f.title}</b><span>{f.text}</span></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 7. Trust: private and safe -->
-  <section class="section band">
-    <div class="container">
-      <div class="head">
-        <span class="eyebrow">Trust</span>
-        <h2>Private by design. Never a trap.</h2>
-      </div>
-      <div class="trust">
-        <div class="card">
-          <Icon name="wifi-off" />
-          <h3>Your screen can’t leave your Mac</h3>
-          <p>macOS itself blocks Wardlume from the internet: it’s sandboxed with no network entitlement. {paid ? 'Updates and license checks use small, separate helpers.' : 'Only a separate updater goes online, for signed updates.'} Check it yourself:</p>
-          <Cmd lines="codesign -d --entitlements - /Applications/Wardlume.app" />
-          <a class="more-link" href="/privacy">How to read the result <Icon name="arrow" size={14} /></a>
+  <!-- Pricing -->
+  <section class="section-gap container" id="buy">
+    <div id="pricing" class="anchor">
+      {paid ? <><h2 class="center price-head">Try it free. Keep it for good.</h2><PriceCard /></> : (
+        <div class="free-card center">
+          <h2>Free for personal use.</h2>
+          <div class="cta center-row">
+            <a class="btn btn-primary btn-pill" href="/download">Download for Mac</a>
+            <a class="link-more" href="/pricing">Support the project ›</a>
+          </div>
         </div>
-        <div class="card">
-          <Icon name="life-buoy" />
-          <h3>There’s always a way out</h3>
-          <p>Touch ID, Apple Watch, your password, or <kbd>⌘</kbd><kbd>⌥</kbd><kbd>Esc</kbd> Force Quit, which macOS reserves so no app can block it. Sleep always ends the ward.</p>
-          <a class="more-link" href="/safety">Safety guide <Icon name="arrow" size={14} /></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. FAQ: the five questions that block a download -->
-  <section class="section" id="faq">
-    <div class="container split">
-      <div class="head sticky">
-        <span class="eyebrow">FAQ</span>
-        <h2>Before you trust it with your keyboard.</h2>
-        <p class="lead"><a href="/support">More questions on the support page</a>.</p>
-      </div>
-      <FAQ items={topFaq} />
-    </div>
-  </section>
-
-  <!-- 9. Final call to action, with Homebrew -->
-  <section class="section band" id="install">
-    <div class="container final">
-      <div class="final-copy">
-        <h2>Cast your first ward.</h2>
-        <p class="lead">{paid ? `Try every feature free for ${pricing.paid.trialHours} hours. Then ${pricing.paid.price} once, for good.` : 'Free for personal use. Ready in a minute: a guided setup asks for two permissions, no screen recording.'}</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/download">
-            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d={appleLogo} /></svg>
-            Download for Mac
-          </a>
-          <a class="btn btn-ghost" href="/pricing">{paid ? 'See pricing' : 'Support the project'}</a>
-        </div>
-        {showDownloads && <SocialProof variant="inline" count={downloads} />}
-      </div>
-      <div class="final-brew">
-        <p class="brew-label">Or with Homebrew</p>
-        <Cmd lines={['brew tap arpitagarwal1301/tap', 'brew trust arpitagarwal1301/tap', 'brew install --cask wardlume']} />
-        <p class="small muted">{site.requirements} · <a href="/download">.pkg and .dmg</a></p>
-      </div>
+      )}
     </div>
   </section>
 </Base>
 
 <style>
-  /* 1. Hero */
-  .hero { padding: 36px 0 32px; }
-  @media (max-width: 559px) { .brew-btn { display: none; } .release { font-size: 0.82rem; } }
-  @media (min-width: 960px) {
-    .hero { padding: 64px 0 72px; }
-    .hero .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 56px; }
-    .hero h1 { font-size: clamp(3rem, 4.4vw, 4rem); }
-  }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 26px; }
-  .release { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--muted); }
-  .release:hover { color: var(--text); text-decoration: none; }
-  .tag { white-space: nowrap; font: 600 0.7rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 8px; border-radius: 6px; }
-  .tag.soft { display: inline-flex; padding: 3px 5px; }
-  .since { color: var(--faint); }
-  .hero h1 { margin-bottom: 22px; }
-  .hero h1 em { color: var(--accent); }
-  .nowrap { white-space: nowrap; }
-  .hero .lead { margin: 0 0 30px; }
-  .hero-proof { display: flex; align-items: center; gap: 18px 22px; flex-wrap: wrap; margin-top: 26px; }
+  .center { text-align: center; }
+  .dim { color: var(--faint); }
+  .sub { font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--muted); }
+  .section-gap { padding-top: clamp(96px, 12vw, 168px); }
+  .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .center-row { justify-content: center; }
+  .link-more { font-size: 1.05rem; }
+
+  /* Hero */
+  .hero { display: grid; gap: 56px; align-items: center; padding-top: 56px; }
+  @media (min-width: 960px) { .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 56px; padding-top: 96px; } }
+  .chip { display: inline-flex; align-items: center; gap: 10px; background: var(--accent-soft); color: var(--accent-2); border-radius: 980px; padding: 7px 16px 7px 8px; font-size: 0.9rem; font-weight: 600; }
+  .chip:hover { text-decoration: none; filter: brightness(0.97); }
+  .chip-icon { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; }
+  .chip-icon :global(.icon) { stroke-width: 2; }
+  .hero h1 { margin: 26px 0 0; font-size: clamp(2.6rem, 4.6vw, 4.1rem); }
+  .hero .lead { margin: 20px 0 0; max-width: 470px; }
+  .hero .cta { margin-top: 34px; }
+  .fine { margin: 16px 0 0; font-size: 0.88rem; color: var(--faint); }
+  .hero-proof { margin-top: 28px; }
   .hero-proof :global(.sp-laurel) { margin: 0; }
-  .hero-proof :global(.sp-laurel b) { font-size: 2.5rem; }
-  .meta { margin: 0; font-size: 0.82rem; line-height: 1.55; color: var(--faint); }
-  .hero-proof :global(.sp-laurel) + .meta { padding-left: 22px; border-left: 1px solid var(--border-strong); }
-  .hero-demo { min-width: 0; }
 
-  /* 2. Scenes */
-  .scenes-section { border-top: 1px solid var(--border); }
-  .center-head { margin-left: auto; margin-right: auto; text-align: center; max-width: 760px; }
-  .scenes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (min-width: 960px) { .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
-  .scenes li { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 10px 12px; }
-  @media (min-width: 960px) { .scenes li { padding: 20px 22px 22px; } }
-  .art { background: var(--bg-2); border-radius: 10px; padding: 8px 6px; margin-bottom: 10px; }
-  @media (min-width: 960px) { .art { padding: 12px 10px; margin-bottom: 14px; } }
-  .scenes blockquote { margin: 0 0 8px; font: 500 0.92rem/1.28 var(--serif); letter-spacing: -0.01em; }
-  @media (min-width: 960px) { .scenes blockquote { font-size: 1.25rem; } }
-  .who { margin-top: auto; font: 0.68rem/1.3 var(--mono); color: var(--faint); }
-  @media (min-width: 960px) { .who { font-size: 0.72rem; } }
-  .mid-cta { display: flex; justify-content: center; margin-top: 32px; }
-  @media (min-width: 960px) { .mid-cta { margin-top: 44px; } }
+  .shot { position: relative; min-width: 0; }
+  .watch {
+    position: absolute; right: -18px; top: -26px; z-index: 2; pointer-events: none; width: 112px; height: 136px; border-radius: 34px; border: 5px solid #3a3a3c;
+    background: #1d1d1f; color: #fff; display: grid; place-content: center; justify-items: center; text-align: center;
+    box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.5);
+  }
+  .watch :global(.icon) { color: #4cc493; stroke-width: 1.8; }
+  .watch b { margin-top: 8px; font-size: 0.8rem; }
+  .watch span { margin-top: 2px; font-size: 0.62rem; line-height: 1.3; color: #a1a1a6; }
+  @media (max-width: 639px) {
+    .watch { width: 76px; height: 92px; border-radius: 24px; right: -6px; top: -18px; }
+    .watch :global(.icon) { width: 20px; height: 20px; }
+    .watch span { display: none; }
+  }
 
-  /* 3. Steps */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 32px; }
-  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .steps li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--border-strong); }
-  @media (min-width: 760px) { .steps li { grid-template-columns: 1fr; padding: 24px 0 8px; row-gap: 6px; } }
-  .step-key { grid-row: span 2; display: inline-flex; gap: 6px; align-items: center; color: var(--accent); min-width: 72px; font-size: 1.05rem; }
-  .step-key :global(.icon) { width: 30px; height: 30px; }
-  @media (min-width: 760px) { .step-key { grid-row: auto; margin-bottom: 12px; min-height: 36px; } }
-  .steps h3 { margin: 0; font-size: 1.15rem; }
-  .steps p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  /* Use cases */
+  .cases { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 960px) { .cases { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 519px) { .cases { grid-template-columns: minmax(0, 1fr); } }
+  .cases li { border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  .case-text { padding: 16px 20px 20px; }
+  .case-text b { display: block; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .case-text span { display: block; margin-top: 3px; font-size: 0.86rem; line-height: 1.4; color: var(--muted); }
 
-  /* 4. Compare table */
-  .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 16px; overflow-x: auto; }
-  .compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.35; }
-  @media (min-width: 960px) { .compare { font-size: 0.98rem; } }
-  .compare th, .compare td { padding: 12px 6px; border-bottom: 1px solid var(--border); text-align: center; }
-  .compare tr:last-child td { border-bottom: 0; }
-  .compare th:first-child, .compare td:first-child { text-align: left; padding-left: 0; }
-  .compare th { color: var(--muted); font-size: 0.78rem; font-weight: 600; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
-  .compare th:nth-child(2) { color: var(--accent); }
-  .compare td :global(.icon) { margin: 0 auto; color: var(--accent); stroke-width: 2.2; }
-  .compare .dim :global(.icon) { color: var(--faint); }
-  .compare .no { color: var(--faint); }
+  /* Compare */
+  .why { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .why { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; } }
+  .why .sub { margin: 18px 0 0; max-width: 440px; font-size: 1.1rem; line-height: 1.5; }
+  .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px clamp(18px, 3vw, 32px) 8px; box-shadow: var(--shadow); }
+  .cmp { width: 100%; border-collapse: collapse; }
+  .cmp th { padding: 0 0 12px; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-align: center; }
+  .cmp th.us { color: var(--accent); }
+  .cmp td { padding: 15px 0; border-top: 1px solid var(--border); }
+  .cmp td + td { width: clamp(72px, 9vw, 104px); text-align: center; }
+  .cmp td :global(.icon) { margin: 0 auto; }
+  .cmp .yes { color: var(--accent); }
+  .cmp .yes.dim, .cmp .no { color: var(--faint); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  /* 5. Reactions */
-  .reactions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .reactions figure { margin: 0; }
-  .reactions img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
-  .reactions figure:nth-child(2) { margin-top: 24px; }
-  @media (min-width: 960px) { .reactions figure:nth-child(2) { margin-top: 40px; } }
-  .reactions figcaption { margin-top: 10px; font: 600 0.75rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  /* Features bento */
+  #features { margin-bottom: 36px; }
+  .anchor { scroll-margin-top: 76px; }
+  .bento { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reactions { grid-column: span 2; } }
+  @media (min-width: 960px) { .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .reactions { grid-row: span 2; } }
+  .tile { background: var(--bg-2); border-radius: 22px; padding: 24px 26px; min-width: 0; }
+  .tile h3 { margin: 12px 0 4px; font-size: 1.2rem; }
+  .tile p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+  .reactions { position: relative; overflow: hidden; padding: 0; min-height: 420px; background: #111; }
+  @media (min-width: 960px) { .reactions { min-height: 460px; } }
+  .reactions img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+  .overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); }
+  .overlay h3 { margin: 0 0 6px; font-size: 1.9rem; }
+  .overlay p { color: rgba(255, 255, 255, 0.82); font-size: 1.1rem; }
+  .vis { height: 84px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .vis.tall { height: 110px; }
+  .watch-face { width: 80px; height: 98px; border-radius: 28px; border: 4px solid #3a3a3c; background: #1d1d1f; color: #fff; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 0.7rem; }
+  .watch-face :global(.icon) { color: #4cc493; stroke-width: 1.8; }
+  .polaroid { background: #fff; padding: 8px 8px 22px; border-radius: 6px; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.3); transform: rotate(-4deg); }
+  .polaroid div { width: 84px; height: 70px; border-radius: 3px; background: #d9dde3; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .polaroid svg { width: 58px; height: 58px; fill: #aab2bd; }
+  .ring { width: 80px; height: 80px; }
+  .ring circle { fill: none; stroke-width: 8; }
+  .ring .track { stroke: var(--border-strong); }
+  .ring .fill { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 180 252; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .ring text { fill: var(--text); font: 600 20px var(--font); }
+  .mon { width: 70px; height: 46px; border: 3px solid var(--text); border-radius: 6px; background: var(--accent-soft); }
+  .mon.big { width: 96px; height: 62px; }
+  .vis kbd { min-width: 52px; height: 52px; font-size: 1.35rem; font-weight: 500; border-radius: 10px; background: var(--surface); }
 
-  /* 6. Also included */
-  .strip-label { display: block; margin-bottom: 14px; }
-  .extras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; border-top: 1px solid var(--border-strong); }
-  @media (min-width: 720px) { .extras { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1100px) { .extras { grid-template-columns: repeat(6, 1fr); } }
-  .extras li { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--border); }
-  @media (min-width: 1100px) { .extras li { border-bottom: 0; padding-top: 20px; } }
-  .extras :global(.icon) { color: var(--accent); grid-row: span 2; }
-  .extras b { font-size: 0.95rem; font-weight: 600; }
-  .extras span { font-size: 0.82rem; color: var(--muted); }
+  /* Privacy */
+  .privacy :global(.icon) { margin: 0 auto; color: var(--accent); stroke-width: 1.5; }
+  .privacy h2 { margin: 20px 0 0; }
+  .privacy .sub { max-width: 640px; margin: 20px auto 0; }
+  .links { margin: 22px 0 0; display: flex; justify-content: center; gap: 32px; font-size: 1.05rem; }
 
-  /* 7. Trust */
-  .trust { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .trust > * { min-width: 0; }
-  @media (min-width: 860px) { .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
-  .trust .card { display: flex; flex-direction: column; gap: 10px; padding: 24px; }
-  .trust .card > :global(.icon) { color: var(--accent); width: 26px; height: 26px; }
-  .trust h3 { margin: 4px 0 0; font-size: 1.15rem; }
-  .trust p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .more-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 0.92rem; }
+  /* Release history */
+  .history .sub { margin: 14px 0 0; }
+  .timeline { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 10%; right: 10%; top: 6px; height: 2px; background: var(--border-strong); }
+  .timeline li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 0 10px; }
+  .dot { width: 14px; height: 14px; margin-bottom: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .timeline li:first-child .dot { background: var(--accent); }
+  .timeline b { font-size: 1.15rem; }
+  .timeline .t { font-size: 0.9rem; line-height: 1.35; color: var(--muted); }
+  .timeline .d { font-size: 0.78rem; color: var(--faint); }
+  @media (max-width: 759px) {
+    .timeline { grid-template-columns: minmax(0, 1fr); gap: 22px; text-align: left; }
+    .timeline::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
+    .timeline li { justify-items: start; padding-left: 32px; }
+    .dot { position: absolute; left: 0; top: 4px; }
+  }
 
-  /* 9. Final CTA */
-  .final { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .final > * { min-width: 0; }
-  @media (min-width: 960px) { .final { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; } }
-  .final .lead { margin: 0 0 24px; }
-  .final-copy :global(.sp-inline) { margin-top: 20px; }
-  .brew-label { font: 600 0.72rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin: 0 0 10px; }
-  .final-brew .small { margin: 12px 0 0; }
+  /* Pricing */
+  #buy { padding-bottom: clamp(96px, 10vw, 140px); }
+  .price-head { margin: 0 0 44px; }
+  .free-card { max-width: 720px; margin: 0 auto; background: var(--bg-2); border-radius: 28px; padding: 56px 32px; }
+  .free-card .cta { margin-top: 28px; }
 </style>

@@ -36,11 +36,9 @@ export const site = {
   // Leave empty to hide. Shown on Support and Pricing.
   contactEmail: 'hello@shipronin.com',
 
-  // Top-of-home banner. `latest` describes the newest release (update it each
-  // release); `always` is a standing highlight shown next to it on every release.
+  // Top-of-home banner: the newest release's headline feature. Update it each release.
   banner: {
     latest: 'Wardlume Pro, with a free trial',
-    always: { icon: 'watch' as const, text: 'Apple Watch unlock', since: 'v1.7', href: '/docs/unlocking#apple-watch' },
   },
 
   // Home-page "Macs warded" counter: every GitHub release download (website,
@@ -76,7 +74,7 @@ export const pricing: {
     price: string;
     /** Shown struck through next to `price`; '' hides it. */
     listPrice: string;
-    /** e.g. 'Launch price'; '' hides the label. */
+    /** e.g. 'Introductory price'; '' hides the label. */
     saleLabel: string;
     /** e.g. 'Jan 31' → "Launch price until Jan 31"; '' for no end date. */
     saleEnds: string;
@@ -105,7 +103,7 @@ export const pricing: {
     plan: 'Lifetime',
     price: '$15',
     listPrice: '$29',
-    saleLabel: 'Launch price',
+    saleLabel: 'Introductory price',
     saleEnds: '',
     macs: 2,
     trialHours: 48,

@@ -21,7 +21,7 @@ const next = i >= 0 && i < docs.length - 1 ? docs[i + 1] : undefined;
             <li><a href={`/docs/${d.id}`} aria-current={d.id === slug ? 'page' : undefined}><Icon name={d.data.icon as any} size={16} /> {d.data.title}</a></li>
           ))}
           <li class="sep"><a href="/safety"><Icon name="life-buoy" size={16} /> Safety guide</a></li>
-          <li><a href="/support"><Icon name="chat" size={16} /> Support</a></li>
+          <li><a href="/faq"><Icon name="chat" size={16} /> FAQ</a></li>
         </ul>
       </details>
     </aside>
