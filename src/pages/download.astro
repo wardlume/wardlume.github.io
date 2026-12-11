@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import InstallTabs from '../components/InstallTabs.astro';
 import Cmd from '../components/Cmd.astro';
 import { site } from '../site.config';
 import { latestRelease, formatDate, formatSize } from '../lib/release';
@@ -21,7 +20,23 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
     <div class="grid layout">
       <section class="card">
         <h2 class="h">Install</h2>
-        <InstallTabs />
+        <ol class="install">
+          <li>
+            {r.pkg ? (
+              <>
+                <a class="btn btn-primary" href={r.pkg.url}>Download Wardlume {r.version} <span class="size">{formatSize(r.pkg.size)}</span></a>
+                {r.dmg && <span class="small muted alt">or the <a href={r.dmg.url}>disk image (.dmg)</a></span>}
+              </>
+            ) : <a class="btn btn-primary" href={site.links.releases}>Download from GitHub Releases</a>}
+          </li>
+          <li>Open the installer. The first time Wardlume opens, macOS asks you to approve it: <a href="#first-launch">one extra click</a>.</li>
+          <li>Follow the guided setup: two permissions, about a minute.</li>
+        </ol>
+        <div class="brew">
+          <h3>Prefer Homebrew?</h3>
+          <Cmd lines={site.brew.install} />
+          <p class="small muted">Homebrew skips the first-launch step. Homebrew 6+ asks you to trust a third‑party tap once; on older Homebrew skip the <code>brew trust</code> line.</p>
+        </div>
       </section>
 
       <aside class="side">
@@ -58,19 +73,17 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
       </div>
       <div class="card">
         <h3>Updating</h3>
-        <p class="muted small">Since 1.7.4, Wardlume updates itself: <b>Check for Updates…</b> in the menu bar installs the new version in the app. On 1.7.3 or older, update once with:</p>
-        <Cmd lines={site.brew.upgrade} />
+        <p class="muted small">Wardlume updates itself: choose <b>Check for Updates…</b> from the menu-bar icon. With Homebrew, <code>{site.brew.upgrade}</code> works too.</p>
       </div>
-      <div class="card" id="open-anyway">
-        <h3>Not notarized (yet): Open Anyway</h3>
-        <p class="muted small">Wardlume is signed but not notarized by Apple yet, so macOS stops the first launch of a direct download. Homebrew avoids it entirely. Otherwise, once:</p>
+      <div class="card" id="first-launch">
+        <h3>First launch: one extra click</h3>
+        <p class="muted small">The first time you open a direct download, macOS asks you to approve Wardlume. Once:</p>
         <ol class="plain small muted">
           <li>Open Wardlume, and click <b>Done</b> in the message that it can’t be verified.</li>
           <li>Open <b>System Settings → Privacy &amp; Security</b> and scroll to <b>Security</b>.</li>
           <li>Next to the message about Wardlume, click <b>Open Anyway</b>, then confirm with <b>Open Anyway</b> and your password or Touch ID.</li>
         </ol>
-        <p class="muted small">If macOS says <b>“Wardlume is damaged”</b> instead, it isn’t: downloads that aren’t notarized are quarantined. Clear it once:</p>
-        <Cmd lines="xattr -dr com.apple.quarantine /Applications/Wardlume.app" />
+        <p class="muted small">macOS says “damaged” instead? <a href="/faq#troubleshooting">Here’s the one-line fix</a>.</p>
       </div>
     </section>
   </div>
@@ -93,5 +106,14 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   .plain { padding-left: 1.1em; margin: 0; }
   .plain li { margin: 6px 0; }
   .more { margin-top: 16px; }
+  .install { padding-left: 1.2em; margin: 0; }
+  .install li { margin: 0 0 14px; padding-left: 4px; }
+  .install .btn { margin-right: 12px; }
+  .size { font-weight: 500; opacity: 0.7; }
+  .alt { white-space: nowrap; }
+  .brew { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .brew h3 { font-size: 1rem; margin-bottom: 10px; }
+  .brew p { margin: 10px 0 0; }
+  .brew code, .more code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 5px; font-size: 0.88em; }
   .more h3 { margin-bottom: 6px; }
 </style>

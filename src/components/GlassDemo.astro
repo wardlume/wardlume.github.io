@@ -36,7 +36,6 @@ const packs = [
     </div>
 
     <div class="reaction" aria-hidden="true"><img alt="" /></div>
-    <div class="nope" aria-hidden="true">ACCESS DENIED</div>
 
     <button class="cast" type="button">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>
@@ -51,7 +50,7 @@ const packs = [
   </div>
 
   <div class="deck">
-    <span class="deck-label">Reaction when touched</span>
+    <span class="deck-label">Reaction when touched:</span>
     <div class="packs" role="radiogroup" aria-label="Reaction pack">
       {packs.map((p) => (
         <button type="button" role="radio" data-pack={p.id} aria-checked={p.id === 'wizard' ? 'true' : 'false'}>{p.label}</button>
@@ -126,7 +125,7 @@ const packs = [
         if (!hold) previewTimer = window.setTimeout(preview, 650);
       } else {
         clearTimeout(hideTimer);
-        demo.classList.remove('react', 'nope-on');
+        demo.classList.remove('react', 'nudge');
         status.innerHTML = attempts
           ? `Unlocked. The ward blocked <b>${attempts}</b> attempt${attempts === 1 ? '' : 's'}; the agent never noticed.`
           : 'Unlocked. Everything is exactly where you left it.';
@@ -147,7 +146,7 @@ const packs = [
     function playReaction(ms: number) {
       const pack = demo.dataset.pack;
       clearTimeout(hideTimer);
-      demo.classList.remove('react', 'nope-on');
+      demo.classList.remove('react', 'nudge');
       if (pack === 'wizard' || pack === 'grumpy') {
         const src = REACTIONS[pack];
         if (reaction.getAttribute('src') !== src) reaction.src = src;
@@ -164,8 +163,8 @@ const packs = [
         else reaction.decode().then(show, show);
       } else {
         ++showToken;
-        demo.classList.add('nope-on');
-        hideTimer = window.setTimeout(() => demo.classList.remove('nope-on'), Math.min(ms, 1600));
+        demo.classList.add('nudge');
+        hideTimer = window.setTimeout(() => demo.classList.remove('nudge'), Math.min(ms, 1600));
       }
     }
 
@@ -301,13 +300,11 @@ const packs = [
   }
   .reaction img { width: 100%; height: 100%; object-fit: cover; }
   .demo.react .reaction { opacity: 1; transform: scale(1); }
-  .nope {
-    position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; opacity: 0;
-    background: rgba(13,13,13,0.92); box-shadow: inset 0 0 0 6px #e24b4a;
-    font: 800 clamp(18px, 4vw, 34px)/1 var(--font); letter-spacing: 0.12em; color: #e24b4a;
-    pointer-events: none; transition: opacity 0.15s ease;
-  }
-  .demo.nope-on .nope { opacity: 1; }
+  /* Silent Professional: no picture. The locked screen stays put and the
+     way back in flashes, the way the app does on Clear glass. */
+  .demo.nudge .hint, .demo.nudge .badge { animation: nudge 0.5s ease 2; }
+  .demo.nudge .touchid { animation: nudge 0.5s ease 2; border-color: #6fe3b4; }
+  @keyframes nudge { 50% { filter: brightness(1.6); box-shadow: 0 0 0 4px rgba(111,227,180,0.35), 0 0 36px rgba(52,201,142,0.6); } }
   .demo.shake .mac { animation: shake 0.35s ease; }
   @keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
 
@@ -323,10 +320,10 @@ const packs = [
   .demo[data-state='warded'] .cast { opacity: 0; pointer-events: none; }
   @media (max-width: 560px) { .cast .keys { display: none; } }
 
-  .deck { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
-  .deck-label { flex: none; font: 600 0.7rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .deck { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+  .deck-label { flex: none; font-size: 0.82rem; color: var(--faint); }
   @media (max-width: 559px) { .deck { flex-direction: column; align-items: stretch; gap: 8px; } }
-  .packs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .packs { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
   .packs::-webkit-scrollbar { display: none; }
   .packs button {
     border: 1px solid var(--border); background: var(--surface); color: var(--muted);
@@ -347,6 +344,6 @@ const packs = [
   .touchid:hover { border-color: #6fe3b4; }
   .touchid:focus-visible { outline: 2px solid #6fe3b4; outline-offset: 3px; }
   .demo[data-state='warded'] .touchid { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
-  .demo.react .touchid, .demo.nope-on .touchid { opacity: 0; }
+  .demo.react .touchid { opacity: 0; }
   .status { text-align: center; margin: 14px 0 0; min-height: 1.5em; }
 </style>

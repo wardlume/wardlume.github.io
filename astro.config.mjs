@@ -9,7 +9,7 @@ export default defineConfig({
   // download.html is served at /download on GitHub Pages: no trailing-slash redirects.
   build: { format: 'file' },
   devToolbar: { enabled: false },
-  redirects: { '/contact': '/support#contact' },
+  redirects: { '/contact': '/support#contact', '/roadmap': '/changelog' },
   // The refund policy only matters once the site sells licenses (pricing.mode).
   integrations: [sitemap({ filter: (page) => pricing.mode === 'paid' || !page.endsWith('/refunds') })],
   markdown: {
