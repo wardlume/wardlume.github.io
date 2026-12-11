@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Docs title="Wardlume documentation" description="Set it up, unlock it your way, and tune how it behaves.">
+<Docs title="Wardlume documentation" description="Set it up, unlock it your way, and tune how it behaves." video="full">
   <ul class="list">
     {docs.map((d) => (
       <li>

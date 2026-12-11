@@ -3,8 +3,9 @@ import Base from './Base.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../site.config';
 import Icon from '../components/Icon.astro';
-interface Props { title: string; description: string; slug?: string; summary?: string[]; }
-const { title, description, slug, summary } = Astro.props;
+import YouTube from '../components/YouTube.astro';
+interface Props { title: string; description: string; slug?: string; summary?: string[]; video?: keyof typeof site.videos; }
+const { title, description, slug, summary, video } = Astro.props;
 const docs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
 const i = docs.findIndex((d) => d.id === slug);
 const prev = i > 0 ? docs[i - 1] : undefined;
@@ -29,6 +30,7 @@ const next = i >= 0 && i < docs.length - 1 ? docs[i + 1] : undefined;
       <span class="eyebrow">Docs</span>
       <h1>{title}</h1>
       <p class="lead">{description}</p>
+      {video && <YouTube video={video} id="video" event={`video-${video}-from-docs${slug ? `-${slug}` : ''}`} />}
       {summary && summary.length > 0 && (
         <aside class="tldr" aria-label="In short">
           <p class="tldr-label">In short</p>

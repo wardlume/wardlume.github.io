@@ -31,6 +31,17 @@ export const site = {
     issues: 'https://github.com/arpitagarwal1301/wardlume/issues/new/choose',
     discussions: 'https://github.com/arpitagarwal1301/wardlume/discussions',
     permissionPilot: 'https://github.com/arpitagarwal1301/PermissionPilot',
+    youtube: 'https://www.youtube.com/@ShipRonin',
+  },
+
+  // YouTube walkthroughs. Played from youtube-nocookie.com, and only after a click:
+  // until then the page shows nothing from YouTube. `ratio` is the video's own shape.
+  videos: {
+    // Home hero "See how it works" link, opens in a lightbox.
+    short: { id: 'pMvfNJ1TlbA', title: 'Wardlume: lock your Mac’s keyboard while AI agents keep working', length: '0:33', ratio: '4 / 3' },
+    // Top of the Docs overview (/docs). `poster` is the YouTube thumbnail, saved in public/img.
+    full: { id: '_nMWcJ6VnGs', title: 'Wardlume: lock your Mac while AI agents keep working, plus every setting explained', length: '4:35', ratio: '16 / 9', poster: '/img/video-tour.jpg',
+      caption: 'The whole app in 4½ minutes: locking, unlocking and every setting.' },
   },
 
   // Leave empty to hide. Shown on Support and Pricing.

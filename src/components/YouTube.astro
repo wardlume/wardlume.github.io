@@ -1,0 +1,56 @@
+---
+// Click-to-play YouTube video: shows our own poster until the visitor presses
+// play, then swaps in the privacy-enhanced player. Without JS it is a plain
+// link to the video on YouTube.
+import { site } from '../site.config';
+import { watchUrl } from '../lib/youtube';
+import Icon from './Icon.astro';
+interface Props { video: keyof typeof site.videos; event: string; id?: string }
+const { video, event, id } = Astro.props;
+const v = site.videos[video];
+---
+<figure class="yt" id={id} style={`--ratio:${v.ratio}`}>
+  <a class="yt-poster" href={watchUrl(v.id)} data-yt={v.id} data-title={v.title} data-goatcounter-click={event}
+     aria-label={`Play video: ${v.title} (${v.length})`}>
+    {'poster' in v && <img src={v.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
+    <span class="yt-play"><Icon name="play" size={26} /></span>
+    <span class="yt-len">{v.length}</span>
+  </a>
+  <figcaption>{'caption' in v && v.caption} <a href={watchUrl(v.id)}>Watch on YouTube&nbsp;›</a></figcaption>
+</figure>
+
+<script>
+  import { playerFrame } from '../lib/youtube';
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('.yt-poster')) {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const f = playerFrame(a.dataset.yt!, a.dataset.title!);
+      f.className = 'yt-frame';
+      a.replaceWith(f);
+      f.focus();
+    });
+  }
+</script>
+
+<style>
+  .yt { margin: 0 0 2em; scroll-margin-top: 88px; } /* clears the sticky header on #video links */
+  .yt-poster, .yt :global(.yt-frame) {
+    position: relative; display: block; width: 100%; aspect-ratio: var(--ratio);
+    border: 0; border-radius: var(--radius-sm); overflow: hidden; background: #141311;
+    box-shadow: var(--shadow);
+  }
+  .yt-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .yt-poster:hover img { transform: scale(1.015); }
+  .yt-play {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(20, 19, 17, 0.78); color: #fbf8f2; transition: background 0.2s ease, scale 0.2s ease;
+  }
+  .yt-play :global(.icon) { fill: currentColor; margin-left: 3px; }
+  .yt-poster:hover .yt-play, .yt-poster:focus-visible .yt-play { background: var(--accent); scale: 1.06; }
+  .yt-len {
+    position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; border-radius: 6px;
+    background: rgba(0, 0, 0, 0.66); color: #fff; font-size: 0.8rem; font-variant-numeric: tabular-nums;
+  }
+  figcaption { margin-top: 10px; font-size: 0.88rem; color: var(--faint); }
+</style>

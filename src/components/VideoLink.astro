@@ -1,0 +1,74 @@
+---
+// Hero chip ("See how it works") that plays the short video in a lightbox. The YouTube
+// player is created when the lightbox opens and removed when it closes, so
+// nothing loads from YouTube before a click. Without JS it opens YouTube.
+import { site } from '../site.config';
+import { watchUrl } from '../lib/youtube';
+import Icon from './Icon.astro';
+const v = site.videos.short;
+const full = site.videos.full;
+---
+<a class="video-link" href={watchUrl(v.id)} data-yt={v.id} data-title={v.title} data-goatcounter-click="video-short-from-home">
+  <span class="thumb"><img src="/img/video-short-thumb.jpg" alt="" width="192" height="108" /><span class="dot"><Icon name="play" size={9} /></span></span>
+  See how it works · {v.length} ›
+</a>
+
+<dialog class="video-box" aria-label={v.title} style={`--ratio:${v.ratio}`}>
+  <button class="close" type="button" aria-label="Close video"><Icon name="close" size={20} /></button>
+  <div class="frame"></div>
+  <p class="more">Want every setting? <a href="/docs#video">Watch the full tour ({full.length})&nbsp;›</a></p>
+</dialog>
+
+<script>
+  import { playerFrame } from '../lib/youtube';
+  const link = document.querySelector<HTMLAnchorElement>('.video-link');
+  const box = document.querySelector<HTMLDialogElement>('.video-box');
+  if (link && box) {
+    const frame = box.querySelector<HTMLElement>('.frame')!;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      frame.replaceChildren(playerFrame(link.dataset.yt!, link.dataset.title!));
+      box.showModal();
+    });
+    // Closing removes the player, which also stops playback.
+    box.addEventListener('close', () => { frame.replaceChildren(); link.focus(); });
+    box.querySelector('.close')!.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  }
+</script>
+
+<style>
+  /* Same pill as the old hero chip, with the video's thumbnail in place of the icon. */
+  .video-link {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--accent-soft); color: var(--accent-2);
+    border-radius: 980px; padding: 5px 16px 5px 5px; font-size: 0.9rem; font-weight: 600;
+  }
+  .video-link:hover { text-decoration: none; filter: brightness(0.97); }
+  .thumb { position: relative; width: 52px; height: 30px; border-radius: 980px; overflow: hidden; flex: none; background: #1f2a44; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .dot {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 20px; height: 20px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(20, 19, 17, 0.75); color: #fff; transition: background 0.2s ease;
+  }
+  .dot :global(.icon) { fill: currentColor; margin-left: 1px; }
+  .video-link:hover .dot { background: var(--accent); }
+
+  .video-box {
+    width: min(92vw, calc(82vh * var(--ratio)), 960px); max-width: none; max-height: none;
+    padding: 0; border: 0; background: transparent; overflow: visible;
+  }
+  .video-box::backdrop { background: rgba(14, 13, 11, 0.82); }
+  .video-box[open] { animation: pop 0.22s ease; }
+  @keyframes pop { from { opacity: 0; transform: scale(0.97); } }
+  .frame { aspect-ratio: var(--ratio); border-radius: var(--radius-sm); overflow: hidden; background: #000; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6); }
+  .frame :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  .close {
+    position: absolute; right: 0; top: -46px; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; border: 0; cursor: pointer;
+    background: rgba(255, 255, 255, 0.12); color: #fff;
+  }
+  .close:hover { background: rgba(255, 255, 255, 0.22); }
+  .more { margin: 14px 0 0; text-align: center; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
+  .more a { color: #fff; font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .video-box[open] { animation: none; } }
+</style>
