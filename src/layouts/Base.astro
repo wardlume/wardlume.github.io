@@ -75,7 +75,9 @@ const jsonLd = [appLd, siteLd, orgLd, ...extraLd];
     <meta name="apple-mobile-web-app-title" content={site.name} />
     {site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
     {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
-    <link rel="icon" type="image/png" href="/favicon-64.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" />
