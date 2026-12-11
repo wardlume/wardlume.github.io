@@ -2,6 +2,11 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Not found" description="This page doesn't exist. Head back to Wardlume, the botsitting ward for your Mac." noindex>
+  <!-- Pages are served without a trailing slash (/docs, not /docs/) and GitHub Pages can't redirect, so retry without it. -->
+  <script is:inline>
+    var p = location.pathname;
+    if (p.length > 1 && p.endsWith('/')) location.replace(p.replace(/\/+$/, '') + location.search + location.hash);
+  </script>
   <div class="container center nf">
     <p class="big">🛡️</p>
     <h1>This page is warded.</h1>
