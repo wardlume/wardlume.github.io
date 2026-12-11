@@ -13,7 +13,7 @@ const rest = cut > 0 ? html.slice(cut + 4) : html;
 const paid = pricing.mode === 'paid';
 const glance: [string, string][] = [
   ['Personal data', paid
-    ? 'None collected. No accounts or analytics. The license server knows your Mac only by an anonymous ID.'
+    ? 'None collected by the app. No accounts or analytics. The license server knows your Mac only by an anonymous ID.'
     : 'None collected. No accounts, analytics, or servers.'],
   ['Internet', paid
     ? 'The app has none; macOS enforces it. Two small sandboxed helpers go online: one for signed updates, one for license checks.'
@@ -21,10 +21,11 @@ const glance: [string, string][] = [
   ['Keyboard & mouse', 'Blocked while warded. Never logged.'],
   ['Screen', 'Captured only for the optional Live glass look. Drawn live, never saved.'],
   ['Camera', 'Only for the optional Intruder photo. Photos stay on your Mac and are deleted automatically.'],
+  ['This website', 'Counts visits and button clicks with GoatCounter: no cookies, no IP addresses, nothing personal.'],
   ['Check it', 'Run the codesign command under “Verify it yourself”, or watch with LuLu or Little Snitch.'],
 ];
 ---
-<Prose title={title} eyebrow="Legal" description={paid ? 'Wardlume collects nothing: no analytics, no accounts, and the app itself can’t reach the internet. A sandboxed license helper sends only an anonymous Mac ID.' : 'Wardlume is local-only: no servers, no analytics, no accounts.'} source={`${site.links.github}/blob/main/PRIVACY.md`}>
+<Prose title={title} eyebrow="Legal" description={paid ? 'The Wardlume app collects nothing: no analytics, no accounts, and it can’t reach the internet itself. A sandboxed license helper sends only an anonymous Mac ID.' : 'Wardlume is local-only: no servers, no analytics, no accounts.'} source={`${site.links.github}/blob/main/PRIVACY.md`}>
   <Fragment set:html={opener} />
   <div class="glance">
     <p class="label">At a glance</p>

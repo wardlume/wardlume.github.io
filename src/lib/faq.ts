@@ -33,7 +33,7 @@ export const faq = [
   },
   {
     q: 'Does Wardlume collect any data?',
-    a: 'No. No analytics, no accounts, and the app itself can’t connect to the internet. The only thing that goes online is the separate updater (Sparkle, in its own sandbox), and only to fetch signed Wardlume updates after you allow it. Nothing about you is sent. See <a href="/privacy">Privacy</a>.',
+    a: 'The app collects nothing: no analytics, no accounts, and it can’t connect to the internet itself. Two small sandboxed helpers go online: the updater, only to fetch signed Wardlume updates, and the license helper, which sends only an anonymous ID for your Mac (plus your key when you activate). This website counts visits and clicks without cookies or anything personal. See <a href="/privacy">Privacy</a>.',
   },
   {
     q: 'Apple Watch unlock isn’t working',

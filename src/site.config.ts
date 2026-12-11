@@ -59,7 +59,7 @@ export const site = {
 
   // Cookieless analytics. Leave empty for none (the default).
   // e.g. goatcounter: 'wardlume' → https://wardlume.goatcounter.com
-  analytics: { goatcounter: '' },
+  analytics: { goatcounter: 'wardlume' },
 } as const;
 
 // mode 'free'  → personal use free, donations + commercial-license contact.
