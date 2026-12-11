@@ -107,7 +107,7 @@ export const pricing: {
     saleEnds: '',
     macs: 2,
     trialHours: 48,
-    checkoutURL: '',
+    checkoutURL: 'https://checkout.dodopayments.com/buy/pdt_0NtokFAOhFFZVGPnl8lDA?quantity=1',
     features: [
       'The see-through ward on every display',
       'Touch ID, password & Apple Watch unlock',
