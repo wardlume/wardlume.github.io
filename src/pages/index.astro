@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import UseCaseArt from '../components/UseCaseArt.astro';
 import GlassDemo from '../components/GlassDemo.astro';
+import VideoLink from '../components/VideoLink.astro';
 import PriceCard from '../components/PriceCard.astro';
 import SocialProof from '../components/SocialProof.astro';
 import { site, pricing } from '../site.config';
@@ -49,10 +50,7 @@ const useCases = [
   <!-- Hero: copy left, product right -->
   <section class="hero container">
     <div class="hero-copy">
-      <a class="chip" href="/docs/unlocking#apple-watch">
-        <span class="chip-icon"><Icon name="watch" size={16} /></span>
-        Unlock with your Apple Watch ›
-      </a>
+      <VideoLink />
       <h1>Lock the input.<br />Keep the work in&nbsp;view.</h1>
       <p class="lead">A glass shield for your Mac while your AI agents keep working. Nobody can touch it but you.</p>
       <div class="cta">
@@ -206,10 +204,6 @@ const useCases = [
   /* Hero */
   .hero { display: grid; gap: 56px; align-items: center; padding-top: 56px; }
   @media (min-width: 960px) { .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 56px; padding-top: 96px; } }
-  .chip { display: inline-flex; align-items: center; gap: 10px; background: var(--accent-soft); color: var(--accent-2); border-radius: 980px; padding: 7px 16px 7px 8px; font-size: 0.9rem; font-weight: 600; }
-  .chip:hover { text-decoration: none; filter: brightness(0.97); }
-  .chip-icon { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; }
-  .chip-icon :global(.icon) { stroke-width: 2; }
   .hero h1 { margin: 26px 0 0; font-size: clamp(2.6rem, 4.6vw, 4.1rem); }
   .hero .lead { margin: 20px 0 0; max-width: 470px; }
   .hero .cta { margin-top: 34px; }

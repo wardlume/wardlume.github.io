@@ -79,7 +79,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Does Wardlume collect any data?',
-        a: 'The app collects nothing: no analytics, no accounts, and it can’t connect to the internet itself. Two small sandboxed helpers go online: the updater, only to fetch signed Wardlume updates, and the license helper, which sends only an anonymous ID for your Mac (plus your key when you activate). This website counts visits and clicks without cookies or anything personal. See <a href="/privacy">Privacy</a>.',
+        a: 'The app collects nothing: no analytics, no accounts, and it can’t connect to the internet itself. Two small sandboxed helpers go online: the updater, only to fetch signed Wardlume updates, and the license helper, which sends only an anonymous ID for your Mac (plus your key when you activate). This website counts visits and clicks without cookies or anything personal; its videos load from YouTube only when you press play. See <a href="/privacy">Privacy</a>.',
       },
     ],
   },

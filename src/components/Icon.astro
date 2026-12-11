@@ -5,7 +5,7 @@ export type IconName =
   | 'terminal' | 'gauge' | 'film' | 'coffee' | 'shield' | 'fingerprint' | 'watch'
   | 'keyboard' | 'mask' | 'camera' | 'eye' | 'timer' | 'monitor' | 'lock' | 'key'
   | 'arrow' | 'check' | 'walk' | 'wifi-off' | 'download'
-  | 'mail' | 'bug' | 'chat' | 'book' | 'rocket' | 'warning' | 'refresh' | 'life-buoy';
+  | 'mail' | 'bug' | 'chat' | 'book' | 'rocket' | 'warning' | 'refresh' | 'life-buoy' | 'play' | 'close';
 interface Props { name: IconName; class?: string; size?: number; label?: string }
 const { name, class: cls = '', size, label } = Astro.props;
 
@@ -37,6 +37,8 @@ const paths: Record<IconName, string> = {
   rocket: '<path d="M14 4c3.5 0 6 2.5 6 6-1.5 3-4.5 5.5-8 7l-5-5c1.5-3.5 4-6.5 7-8Z"/><circle cx="14.5" cy="9.5" r="1.8"/><path d="M7 12 4 12.5 3.5 15l3.5.5M12 17l-.5 3 2.5-.5.5-3.5M6.5 17.5 4 20"/>',
   warning: '<path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17h.01"/>',
   refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.7L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.7L20 16M20 20v-4h-4"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
   'life-buoy': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"/>',
 };
 ---
