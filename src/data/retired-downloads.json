@@ -1,6 +1,7 @@
 {
   "about": "Downloads of versions whose files were removed from the public repo, so the home-page total never drops. Updated when a version is retired.",
   "versions": {
-    "v1.0.0–v1.9.0": 175
+    "v1.0.0–v1.9.0": 175,
+    "v2.0.0": 21
   }
 }
