@@ -39,15 +39,15 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
           <h2 class="h">Security</h2>
           <ul class="trust">
             <li>
-              <Icon name="seal" size={26} />
-              <div><b>Notarized by Apple</b><span class="small faint">Opens without security warnings</span></div>
+              <Icon name="seal" size={30} />
+              <div><b>Notarized by Apple</b><span class="small faint">Opens without warnings</span></div>
             </li>
             {r.virusTotal && (
               <li>
-                <Icon name="shield" size={26} />
+                <Icon name="shield" size={30} />
                 <div>
                   <b>{r.virusTotal.flagged} of {r.virusTotal.engines} on VirusTotal</b>
-                  <span class="small">Reports: {r.virusTotal.reports.map((x, i) => <>{i > 0 && ' · '}<a href={x.url} target="_blank" rel="noopener">{x.label}</a></>)}</span>
+                  <a class="small" href={r.virusTotal.reports[0].url} target="_blank" rel="noopener">See the report ↗</a>
                 </div>
               </li>
             )}
@@ -106,12 +106,13 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   .layout { align-items: start; }
   @media (min-width: 900px) { .layout { grid-template-columns: 1.6fr 1fr; } }
   .side { display: grid; gap: 16px; }
-  .security { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
-  .trust { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .trust li { display: flex; gap: 12px; align-items: center; }
-  .trust :global(.icon) { color: var(--accent); flex: none; }
-  .trust div { display: flex; flex-direction: column; gap: 2px; }
-  .trust b { font-size: 0.95rem; }
+  .security { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .trust { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .trust li { display: flex; gap: 14px; align-items: center; }
+  .trust :global(.icon) { color: var(--accent); flex: none; stroke-width: 2; }
+  .trust div { display: flex; flex-direction: column; gap: 3px; }
+  .trust b { font-size: 1.05rem; font-weight: 600; }
+  .trust a { text-decoration: none; }
   .faint { color: var(--faint); }
   .h { font-size: 1.1rem; margin-bottom: 14px; }
   .files { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 12px; }
