@@ -3,11 +3,12 @@
 // Same two buttons as the home hero: free trial first, Buy now beside it.
 import Icon from './Icon.astro';
 import { pricing } from '../site.config';
+import { trialLength } from '../lib/trial';
 const p = pricing.paid;
 const buyHref = p.checkoutURL || '/support#contact';
 const included = [
   'Every feature, Apple Watch unlock included',
-  `Use it on up to ${p.macs} Macs`,
+  `Use it on up to ${p.macs} of your Macs`,
   'All future updates',
   'Pay once, no subscription',
   'No account needed',
@@ -26,7 +27,7 @@ const included = [
       <span>{p.price}</span>
       {p.listPrice && <s aria-label={`was ${p.listPrice}`}>{p.listPrice}</s>}
     </p>
-    <p class="once">One-time purchase. Free for {p.trialHours} hours first.</p>
+    <p class="once">One-time purchase. Free for {trialLength(p.trialHours)} first.</p>
     <div class="buttons">
       <a class="btn btn-primary btn-pill" href="/download">Download free trial</a>
       <a class="btn btn-ghost btn-pill" href={buyHref}>Buy now</a>

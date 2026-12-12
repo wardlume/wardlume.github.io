@@ -46,7 +46,7 @@ Manage it in **Settings → Advanced → Updates** (see [Update & uninstall](/do
 ### The license helper
 
 Starting with v2.0, **Wardlume License Helper** checks your trial or license with Wardlume's own license server, `license.wardlume.shipronin.com`:
-- It connects once to start the 48-hour trial, when you activate or remove a key, and about once a week after that. Before you have a license, it also downloads Wardlume's signed license settings from `wardlume.shipronin.com` about once a day.
+- It connects once to start the free trial, when you activate or remove a key, and about once a week after that. Before you have a license, it also downloads Wardlume's signed license settings from `wardlume.shipronin.com` about once a day.
 - It sends an **anonymous ID for your Mac** (a one-way hash of its hardware ID), and, when you activate, your **license key** and **your Mac's name**, so you can tell your Macs apart.
 - Your license works **offline for up to 45 days** between checks.
 

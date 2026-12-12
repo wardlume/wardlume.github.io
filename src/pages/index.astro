@@ -7,6 +7,7 @@ import VideoLink from '../components/VideoLink.astro';
 import PriceCard from '../components/PriceCard.astro';
 import SocialProof from '../components/SocialProof.astro';
 import { site, pricing } from '../site.config';
+import { trialLength } from '../lib/trial';
 import { releases } from '../lib/changelog';
 import { totalDownloads } from '../lib/release';
 
@@ -57,7 +58,7 @@ const useCases = [
         <a class="btn btn-primary btn-pill" href="/download">{paid ? 'Download free trial' : 'Download for Mac'}</a>
         {paid && <a class="btn btn-ghost btn-pill" href={buyHref}>Buy now</a>}
       </div>
-      <p class="fine">{paid ? `Free for ${p.trialHours} hours, then ${p.price} to keep it.` : 'Free for personal use.'}</p>
+      <p class="fine">{paid ? `Free for ${trialLength(p.trialHours)}, then ${p.price} to keep it.` : 'Free for personal use.'}</p>
       {showDownloads && <div class="hero-proof"><SocialProof variant={site.downloads.variant} count={downloads} /></div>}
     </div>
 

@@ -117,7 +117,8 @@ export const pricing: {
     saleLabel: 'Introductory price',
     saleEnds: '',
     macs: 2,
-    trialHours: 48,
+    /** Must match TRIAL_HOURS on the license server. Shown as days and hours. */
+    trialHours: 168,
     checkoutURL: 'https://checkout.dodopayments.com/buy/pdt_0NtokFAOhFFZVGPnl8lDA?quantity=1',
     features: [
       'The see-through ward on every display',

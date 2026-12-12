@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { pricing, site } from '../site.config';
+import { trialLength } from '../lib/trial';
 import Email from '../components/Email.astro';
 import FAQ from '../components/FAQ.astro';
 import PriceCard from '../components/PriceCard.astro';
@@ -8,9 +9,9 @@ const free = pricing.mode === 'free';
 const p = pricing.paid;
 const paidFaq = [
   { q: 'What happens after the trial?',
-    a: `Every feature works for ${p.trialHours} hours, no card needed; starting the trial needs the internet once. Each Mac gets one trial. After that the ward won't start until you buy a license. Your settings are kept, and a ward that's already up is never interrupted.` },
+    a: `Every feature works for ${trialLength(p.trialHours)}, no card needed; starting the trial needs the internet once. Each Mac gets one trial. After that the ward won't start until you buy a license. Your settings are kept, and a ward that's already up is never interrupted.` },
   { q: 'How many Macs can I use it on?',
-    a: `One license covers up to ${p.macs} Macs you own or use, for personal or work use.` },
+    a: `One license is for you, on up to ${p.macs} of your Macs, for personal or work use.` },
   { q: 'I got a new Mac. Can I move my license?',
     a: 'Yes. On the old Mac open <b>Settings → License → Remove from This Mac</b>, then enter the same key on the new one.' },
   { q: 'I used Wardlume before it was paid.',
@@ -23,7 +24,7 @@ const paidFaq = [
 ---
 <Base title="Pricing" description={free
   ? 'Wardlume is free for personal and other noncommercial use. Sponsor its development, or ask about a commercial license.'
-  : `Try Wardlume free for ${p.trialHours} hours, then buy once: ${p.price} for ${p.macs} Macs, every update included.`}>
+  : `Try Wardlume free for ${trialLength(p.trialHours)}, then buy once: ${p.price} for up to ${p.macs} of your Macs, every update included.`}>
   <div class="container page">
     <header class="center intro">
       <span class="eyebrow">Pricing</span>
@@ -35,7 +36,7 @@ const paidFaq = [
       ) : (
         <>
           <h1>Pay once. Keep it.</h1>
-          <p class="lead">Try every feature free for {p.trialHours} hours. No card, no account. Then one price, no subscription.</p>
+          <p class="lead">Try every feature free for {trialLength(p.trialHours)}. No card, no account. Then one price, no subscription.</p>
         </>
       )}
     </header>
@@ -83,7 +84,7 @@ const paidFaq = [
         <PriceCard />
 
         <ol class="steps grid grid-3">
-          <li class="card"><b>1 · Try it</b><span class="muted small">Download and use every feature free for {p.trialHours} hours.</span></li>
+          <li class="card"><b>1 · Try it</b><span class="muted small">Download and use every feature free during the trial.</span></li>
           <li class="card"><b>2 · Buy once</b><span class="muted small">{p.price}, paid once. No subscription, no account.</span></li>
           <li class="card"><b>3 · Activate</b><span class="muted small">Your key arrives by email. Paste it in Settings → License.</span></li>
         </ol>

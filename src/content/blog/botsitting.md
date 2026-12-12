@@ -29,4 +29,4 @@ A wrong touch springs a reaction: a stern **ACCESS DENIED**, a glowering wizard,
 - Unplugging a monitor never unlocks it.
 - It's local-only: no analytics, no accounts, and the app itself can't reach the internet.
 
-[Get Wardlume](/download) and try every feature free for 48 hours.
+[Get Wardlume](/download) and try every feature free.

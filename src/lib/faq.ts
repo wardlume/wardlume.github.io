@@ -1,6 +1,7 @@
 // Every FAQ on the site except the purchase questions on the Pricing page.
 // Rendered by /faq. Keep in step with the README FAQ.
 import { pricing } from '../site.config';
+import { trialLength } from './trial';
 const paid = pricing.mode === 'paid';
 
 export interface FaqItem { q: string; a: string; cmd?: string; link?: { href: string; label: string } }
@@ -60,7 +61,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: paid ? 'How much does it cost?' : 'Is it free?',
         a: paid
-          ? `Try every feature free for ${pricing.paid.trialHours} hours, no card needed. Then pay once: ${pricing.paid.price} for up to ${pricing.paid.macs} Macs, every update included. See <a href="/pricing">Pricing</a>.`
+          ? `Try every feature free for ${trialLength(pricing.paid.trialHours)}, no card needed. Then pay once: ${pricing.paid.price} for up to ${pricing.paid.macs} of your Macs, every update included. See <a href="/pricing">Pricing</a>.`
           : 'Yes, for any <b>noncommercial</b> use (personal, study, hobby, nonprofit). Commercial use needs a license. See <a href="/pricing">Pricing</a> and <a href="/terms">Terms</a>.',
       },
     ],
