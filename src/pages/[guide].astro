@@ -1,0 +1,39 @@
+---
+// Search landing pages from src/content/guides, served at the site root.
+import Prose from '../layouts/Prose.astro';
+import { getCollection, render } from 'astro:content';
+import { pricing } from '../site.config';
+import { trialLength } from '../lib/trial';
+
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+  return guides.map((entry) => ({
+    params: { guide: entry.id },
+    props: { entry, others: guides.filter((g) => g.id !== entry.id) },
+  }));
+}
+const { entry, others } = Astro.props;
+const { Content } = await render(entry);
+const p = pricing.paid;
+const paid = pricing.mode === 'paid';
+---
+<Prose title={entry.data.title} description={entry.data.description} eyebrow="Guide" article>
+  <Content />
+  <div class="cta card">
+    <p class="lead">{paid ? `Try Wardlume free for ${trialLength(p.trialHours)}. No card, no account.` : 'Wardlume is free for personal use.'}</p>
+    <div class="row">
+      <a class="btn btn-primary btn-pill" href="/download">{paid ? 'Download free trial' : 'Download'}</a>
+      {paid && <a class="btn btn-ghost btn-pill" href={p.checkoutURL || '/support#contact'}>Buy now</a>}
+    </div>
+  </div>
+  <h2>More guides</h2>
+  <ul>
+    {others.map((g) => <li><a href={`/${g.id}`}>{g.data.title}</a></li>)}
+    <li><a href="/blog/keep-mac-awake-ai-agents">How to keep your Mac awake while AI agents run</a></li>
+  </ul>
+</Prose>
+<style>
+  .cta { margin: 40px 0; padding: 24px; }
+  .cta .lead { margin: 0 0 16px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>

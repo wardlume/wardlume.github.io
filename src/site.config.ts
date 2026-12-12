@@ -26,6 +26,7 @@ export const site = {
     discussions: 'https://github.com/arpitagarwal1301/wardlume/discussions',
     permissionPilot: 'https://github.com/arpitagarwal1301/PermissionPilot',
     youtube: 'https://www.youtube.com/@ShipRonin',
+    author: 'https://arpit.shipronin.com/',
   },
 
   // YouTube walkthroughs. Played from youtube-nocookie.com, and only after a click:

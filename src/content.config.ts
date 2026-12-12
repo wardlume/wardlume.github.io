@@ -25,4 +25,17 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { docs, blog };
+// Search landing pages, served at the site root (/for-claude-code, …) by src/pages/[guide].astro.
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Footer order. */
+    order: z.number(),
+    /** Short name for the footer and the "More guides" list. */
+    label: z.string(),
+  }),
+});
+
+export const collections = { docs, blog, guides };
