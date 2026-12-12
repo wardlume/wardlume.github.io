@@ -8,125 +8,102 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
 ---
 <Base title="Download" description={`Download Wardlume ${r.version} for macOS. Install with the .pkg installer or the .dmg.`}>
   <div class="container page">
-    <div class="head">
-      <img src="/img/icon-512.png" alt="Wardlume app icon" width="96" height="96" />
-      <div>
-        <span class="eyebrow">Download</span>
-        <h1>Wardlume {r.version !== 'latest' && r.version}</h1>
-        <p class="muted">{r.date && <>Released {formatDate(r.date)} · </>}{site.requirements} · <a href={r.notesUrl}>Release notes</a></p>
-      </div>
-    </div>
+    <section class="top">
+      <img src="/img/icon-512.png" alt="Wardlume app icon" width="88" height="88" />
+      <span class="eyebrow">Download</span>
+      <h1>Wardlume {r.version !== 'latest' && r.version}</h1>
+      <p class="muted meta">{r.date && <>Released {formatDate(r.date)} · </>}{site.requirements} · <a href={r.notesUrl}>Release notes</a></p>
 
-    <div class="grid layout">
-      <section class="card">
-        <h2 class="h">Install</h2>
-        <ol class="install">
-          <li>
-            {r.pkg ? (
-              <>
-                <a class="btn btn-primary" href={r.pkg.url}>Download Wardlume {r.version} <span class="size">{formatSize(r.pkg.size)}</span></a>
-                {r.dmg && <span class="small muted alt">or the <a href={r.dmg.url}>disk image (.dmg)</a></span>}
-              </>
-            ) : <a class="btn btn-primary" href={site.links.releases}>Download from GitHub Releases</a>}
-          </li>
-          <li>Open the installer and click through it. Wardlume lands in Applications and opens.</li>
-          <li>Follow the guided setup: two permissions, about a minute.</li>
-        </ol>
-      </section>
+      {r.pkg ? (
+        <a class="btn btn-primary get" href={r.pkg.url}>Download Wardlume {r.version} <span class="size">{formatSize(r.pkg.size)}</span></a>
+      ) : <a class="btn btn-primary get" href={site.links.releases}>Download from GitHub Releases</a>}
 
-      <aside class="side">
-        <div class="card security" id="security">
-          <h2 class="h">Security</h2>
-          <ul class="trust">
-            <li>
-              <Icon name="seal" size={30} />
-              <div><b>Notarized by Apple</b><span class="small faint">Opens without warnings</span></div>
-            </li>
-            {r.virusTotal && (
-              <li>
-                <Icon name="shield" size={30} />
-                <div>
-                  <b>{r.virusTotal.flagged} of {r.virusTotal.engines} on VirusTotal</b>
-                  <a class="small" href={r.virusTotal.reports[0].url} target="_blank" rel="noopener">See the report ↗</a>
-                </div>
-              </li>
-            )}
-          </ul>
+      {files.length > 0 && (
+        <div class="alt small">
+          {r.dmg && <>or the <a href={r.dmg.url}>disk image (.dmg)</a></>}
+          {files.some((f) => f.sha256) && (
+            <details class="sums">
+              <summary>SHA-256</summary>
+              <div class="sum-box">
+                {files.filter((f) => f.sha256).map((f) => <p><b>{f.name}</b><code>{f.sha256}</code></p>)}
+              </div>
+            </details>
+          )}
         </div>
+      )}
 
-        <div class="card">
-          <h2 class="h">Files</h2>
-          {files.length ? (
-            <ul class="files">
-              {files.map((f) => (
-                <li>
-                  <a class="btn btn-ghost file" href={f.url}>⬇ {f.name} <span class="muted small">{formatSize(f.size)}</span></a>
-                  {f.sha256 && <details><summary class="small muted">SHA-256</summary><code class="sha">{f.sha256}</code></details>}
-                </li>
-              ))}
-            </ul>
-          ) : <p><a href={site.links.releases}>Get it from GitHub Releases →</a></p>}
-          <p class="small muted">All versions: <a href={site.links.releases}>GitHub Releases</a></p>
-        </div>
-
-        <div class="card">
-          <h2 class="h">Requirements</h2>
-          <ul class="plain small">
-            <li>macOS Tahoe 26 or later</li>
-            <li>Apple Silicon Mac</li>
-            <li>Touch ID or an Apple Watch recommended for unlocking (password works too)</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-
-    <section class="more grid grid-3">
-      <div class="card">
-        <h3>After installing</h3>
-        <p class="muted small">Open Wardlume from Applications. A guided setup asks for Accessibility and Input Monitoring, each used only while the ward is up. Screen Recording is optional, only for the Live glass look. <a href="/docs/permissions">Why each one?</a></p>
-      </div>
-      <div class="card">
-        <h3>Updating</h3>
-        <p class="muted small">Wardlume updates itself: choose <b>Check for Updates…</b> from the menu-bar icon.</p>
-      </div>
-      <div class="card">
-        <h3>Notarized by Apple</h3>
-        <p class="muted small">Wardlume is signed with a verified Apple Developer ID and notarized by Apple, which checks every release for known malware. It opens without security warnings.</p>
+      <div class="trust" id="security">
+        <span><Icon name="seal" size={18} />Notarized by Apple</span>
+        {r.virusTotal && (
+          <a href={r.virusTotal.reports[0].url} target="_blank" rel="noopener" title="VirusTotal report">
+            <Icon name="shield" size={18} />{r.virusTotal.flagged} of {r.virusTotal.engines} on VirusTotal ↗
+          </a>
+        )}
       </div>
     </section>
+
+    <ol class="steps">
+      <li class="card"><span class="n">1</span><h2>Download</h2><p class="muted small">The installer{r.pkg && <>, {formatSize(r.pkg.size)}</>}.</p></li>
+      <li class="card"><span class="n">2</span><h2>Install</h2><p class="muted small">Click through it. Wardlume lands in Applications and opens.</p></li>
+      <li class="card"><span class="n">3</span><h2>Set up</h2><p class="muted small">Two permissions, about a minute. <a href="/docs/permissions">Why each one?</a></p></li>
+    </ol>
+
+    <p class="notes small muted">
+      <span><Icon name="refresh" size={16} />Updates itself</span>
+      <span><Icon name="fingerprint" size={16} />Touch ID or Apple Watch recommended</span>
+      <span><Icon name="history" size={16} /><a href={site.links.releases}>All versions</a></span>
+    </p>
   </div>
 </Base>
 
 <style>
-  .page { padding-top: 56px; padding-bottom: 40px; }
-  .head { display: flex; gap: 20px; align-items: center; margin-bottom: 36px; flex-wrap: wrap; }
-  .head img { border-radius: 22px; box-shadow: var(--shadow); }
-  .head h1 { margin: 0 0 4px; font-size: clamp(2rem, 5vw, 3rem); }
-  .head p { margin: 0; }
-  .layout { align-items: start; }
-  @media (min-width: 900px) { .layout { grid-template-columns: 1.6fr 1fr; } }
-  .side { display: grid; gap: 16px; }
-  .security { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-  .trust { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
-  .trust li { display: flex; gap: 14px; align-items: center; }
-  .trust :global(.icon) { color: var(--accent); flex: none; stroke-width: 2; }
-  .trust div { display: flex; flex-direction: column; gap: 3px; }
-  .trust b { font-size: 1.05rem; font-weight: 600; }
-  .trust a { text-decoration: none; }
-  .faint { color: var(--faint); }
-  .h { font-size: 1.1rem; margin-bottom: 14px; }
-  .files { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 12px; }
-  .file { width: 100%; justify-content: space-between; border-radius: 12px; white-space: normal; text-align: left; }
-  .sha { display: block; word-break: break-all; font-size: 0.75rem; color: var(--muted); padding: 8px; background: var(--surface-2); border-radius: 8px; margin-top: 6px; }
-  details summary { cursor: pointer; margin-top: 6px; }
-  .plain { padding-left: 1.1em; margin: 0; }
-  .plain li { margin: 6px 0; }
-  .more { margin-top: 16px; }
-  .install { padding-left: 1.2em; margin: 0; }
-  .install li { margin: 0 0 14px; padding-left: 4px; }
-  .install .btn { margin-right: 12px; }
-  .size { font-weight: 500; opacity: 0.7; }
-  .alt { white-space: nowrap; }
-  .more code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 5px; font-size: 0.88em; }
-  .more h3 { margin-bottom: 6px; }
+  .page { padding-top: 64px; padding-bottom: 56px; max-width: 860px; }
+  .top { text-align: center; }
+  .top img { display: block; margin: 0 auto 18px; border-radius: 20px; box-shadow: var(--shadow); }
+  .top h1 { margin: 4px 0 8px; font-size: clamp(2rem, 5vw, 3rem); }
+  .meta { margin: 0 0 28px; }
+  .get { font-size: 1.05rem; padding: 14px 26px; border-radius: 14px; }
+  .size { font-weight: 500; opacity: 0.65; margin-left: 6px; }
+
+  /* .dmg link and checksums; the checksums open as a small panel under the line */
+  .alt { position: relative; margin-top: 10px; color: var(--faint); }
+  .alt > * + details::before { content: ' · '; }
+  .sums { display: inline; }
+  .sums summary { display: inline; cursor: pointer; color: var(--accent); list-style: none; }
+  .sums summary::-webkit-details-marker { display: none; }
+  .sum-box { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); top: calc(100% + 8px);
+    width: min(600px, 92vw); text-align: left; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 12px 14px; }
+  .sum-box p { margin: 0; }
+  .sum-box p + p { margin-top: 10px; }
+  .sum-box b { display: block; color: var(--text); font-size: 0.8rem; }
+  .sum-box code { display: block; word-break: break-all; font-size: 0.75rem; color: var(--muted); }
+
+  /* Trust pill: notarization and the release's VirusTotal result */
+  .trust { display: inline-flex; flex-wrap: wrap; justify-content: center; margin-top: 22px; scroll-margin-top: 120px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px; background: var(--surface); }
+  .trust > * { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; font-size: 0.9rem; font-weight: 600; color: var(--text); text-decoration: none; }
+  .trust > * + * { border-left: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); }
+  .trust a:hover { color: var(--accent); }
+  .trust :global(.icon) { color: var(--accent); stroke-width: 2; }
+
+  .steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 14px; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .steps .card { padding: 20px; }
+  .steps h2 { font-size: 1.1rem; margin: 0 0 4px; }
+  .steps p { margin: 0; }
+  .n { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-bottom: 12px;
+    border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); font-size: 0.8rem; font-weight: 700; }
+
+  @media (max-width: 719px) {
+    .steps .card { display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; padding: 16px; }
+    .n { grid-row: span 2; margin: 0; }
+  }
+  @media (max-width: 479px) {
+    .trust { flex-wrap: nowrap; }
+    .trust > * { padding: 7px 8px; font-size: 0.75rem; gap: 5px; white-space: nowrap; }
+  }
+  .notes { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px; margin: 26px 0 0; }
+  .notes span { display: inline-flex; align-items: center; gap: 6px; }
+  .notes :global(.icon) { color: var(--accent); }
 </style>
