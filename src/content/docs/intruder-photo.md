@@ -44,4 +44,4 @@ The switch can't be changed while warded, so nobody at your keyboard can turn it
 - **Settings → Intruder photo** lists them by lock session. Click a photo to open it. You can also **Open in Finder**, **Show in Finder** per session, **Export…** copies to a folder you pick, and **Delete All**.
 - **Kept for** 7, 30 (default), or 90 days, or until you delete them.
 
-Photos are JPEG files inside Wardlume's sandboxed container, which macOS protects from other apps. Wardlume has **no internet access**, so they can't leave your Mac (see [Privacy & security](/docs/privacy-security)). Uninstalling with `brew uninstall --zap --cask wardlume` removes them.
+Photos are JPEG files inside Wardlume's sandboxed container, which macOS protects from other apps. Wardlume has **no internet access**, so they can't leave your Mac (see [Privacy & security](/docs/privacy-security)). To remove them, use **Delete All** in **Settings → Intruder photo** before you uninstall.

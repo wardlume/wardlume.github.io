@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cmd from '../components/Cmd.astro';
 import { site } from '../site.config';
 import { latestRelease, formatDate, formatSize } from '../lib/release';
 const r = await latestRelease();
 const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
 ---
-<Base title="Download" description={`Download Wardlume ${r.version} for macOS. Install with Homebrew, the .pkg installer, or the .dmg.`}>
+<Base title="Download" description={`Download Wardlume ${r.version} for macOS. Install with the .pkg installer or the .dmg.`}>
   <div class="container page">
     <div class="head">
       <img src="/img/icon-512.png" alt="Wardlume app icon" width="96" height="96" />
@@ -32,11 +31,6 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
           <li>Open the installer. The first time Wardlume opens, macOS asks you to approve it: <a href="#first-launch">one extra click</a>.</li>
           <li>Follow the guided setup: two permissions, about a minute.</li>
         </ol>
-        <div class="brew">
-          <h3>Prefer Homebrew?</h3>
-          <Cmd lines={site.brew.install} />
-          <p class="small muted">Homebrew skips the first-launch step. Homebrew 6+ asks you to trust a third‑party tap once; on older Homebrew skip the <code>brew trust</code> line.</p>
-        </div>
       </section>
 
       <aside class="side">
@@ -73,7 +67,7 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
       </div>
       <div class="card">
         <h3>Updating</h3>
-        <p class="muted small">Wardlume updates itself: choose <b>Check for Updates…</b> from the menu-bar icon. With Homebrew, <code>{site.brew.upgrade}</code> works too.</p>
+        <p class="muted small">Wardlume updates itself: choose <b>Check for Updates…</b> from the menu-bar icon.</p>
       </div>
       <div class="card" id="first-launch">
         <h3>First launch: one extra click</h3>
@@ -111,9 +105,6 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   .install .btn { margin-right: 12px; }
   .size { font-weight: 500; opacity: 0.7; }
   .alt { white-space: nowrap; }
-  .brew { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
-  .brew h3 { font-size: 1rem; margin-bottom: 10px; }
-  .brew p { margin: 10px 0 0; }
-  .brew code, .more code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 5px; font-size: 0.88em; }
+  .more code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 5px; font-size: 0.88em; }
   .more h3 { margin-bottom: 6px; }
 </style>

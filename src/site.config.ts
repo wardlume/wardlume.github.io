@@ -14,16 +14,6 @@ export const site = {
   // Public storefront repo: releases, issues, discussions, and the canonical
   // CHANGELOG / SAFETY / PRIVACY / TERMS that the site renders.
   repo: 'arpitagarwal1301/wardlume',
-  brew: {
-    tap: 'arpitagarwal1301/tap',
-    install: [
-      'brew tap arpitagarwal1301/tap',
-      'brew trust arpitagarwal1301/tap',
-      'brew install --cask wardlume',
-    ],
-    upgrade: 'brew upgrade --cask wardlume',
-    uninstall: 'brew uninstall --cask wardlume',
-  },
 
   links: {
     github: 'https://github.com/arpitagarwal1301/wardlume',

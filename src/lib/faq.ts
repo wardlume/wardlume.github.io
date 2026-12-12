@@ -29,7 +29,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'macOS says “Wardlume is damaged”',
-        a: 'It isn’t; macOS quarantines downloads that aren’t notarized yet. Install with Homebrew instead, or clear the flag once:',
+        a: 'It isn’t; macOS quarantines downloads that aren’t notarized yet. Clear the flag once:',
         cmd: 'xattr -dr com.apple.quarantine /Applications/Wardlume.app',
       },
       {
@@ -90,15 +90,15 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: 'How do I install it?',
-        a: 'Download the installer from the <a href="/download">Download page</a> and open it, or use Homebrew. A guided setup then asks for Accessibility and Input Monitoring.',
+        a: 'Download the installer from the <a href="/download">Download page</a> and open it. A guided setup then asks for Accessibility and Input Monitoring.',
       },
       {
         q: 'How do I update?',
-        a: 'Wardlume updates itself: choose <b>Check for Updates…</b> from the menu-bar icon. With Homebrew you can also run <code>brew upgrade --cask wardlume</code>.',
+        a: 'Wardlume updates itself: choose <b>Check for Updates…</b> from the menu-bar icon.',
       },
       {
         q: 'How do I uninstall?',
-        a: 'First turn off <b>Settings → Automation → Launch at login</b>. Then run <code>brew uninstall --cask wardlume</code>, or quit Wardlume and drag it from Applications to the Trash.',
+        a: 'First turn off <b>Settings → Automation → Launch at login</b>. Then quit Wardlume and drag it from Applications to the Trash.',
         link: { href: '/docs/uninstall', label: 'Update & uninstall guide' },
       },
     ],

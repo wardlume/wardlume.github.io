@@ -54,7 +54,7 @@ export const formatSize = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)
 let pendingTotal: Promise<number> | undefined;
 
 /** Every download of every release asset (.pkg, .dmg, and in-app update .zip),
- *  across all releases. Homebrew installs download from these same assets. */
+ *  across all releases. */
 export function totalDownloads(): Promise<number> {
   pendingTotal ??= (async () => {
     let total = 0;

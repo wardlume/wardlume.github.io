@@ -13,7 +13,7 @@ Wardlume is a menu-bar app that locks your Mac's keyboard, mouse, and trackpad b
 
 ## 1. Install
 
-Get the installer from the [Download](/download) page and open it. The page also has the `.dmg` and the Homebrew command.
+Get the installer from the [Download](/download) page and open it. The page also has the `.dmg`.
 
 ## 2. Finish the guided setup
 
