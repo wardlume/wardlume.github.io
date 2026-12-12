@@ -1,6 +1,6 @@
 # Wardlume
 
-> Wardlume is a macOS menu-bar app for "botsitting": it locks the keyboard, mouse, and trackpad behind an animated glass shield while the screen stays visible, so AI coding agents (Claude Code, Codex, Cursor) and other long-running work keep going in full view while you step away. Unlock with Touch ID, Apple Watch, or your password. 48-hour free trial, then a one-time Wardlume Pro Lifetime license for up to 2 Macs. The app itself has no network access, analytics, or accounts; a separate sandboxed helper checks the license.
+> Wardlume is a macOS menu-bar app for "botsitting": it locks the keyboard, mouse, and trackpad behind an animated glass shield while the screen stays visible, so AI coding agents (Claude Code, Codex, Cursor) and other long-running work keep going in full view while you step away. Unlock with Touch ID, Apple Watch, or your password. Free trial, then a one-time Wardlume Pro Lifetime license for up to 2 Macs. The app itself has no network access, analytics, or accounts; a separate sandboxed helper checks the license.
 
 - Requirements: macOS Tahoe 26+, Apple Silicon
 - Install: `brew tap arpitagarwal1301/tap && brew trust arpitagarwal1301/tap && brew install --cask wardlume`
