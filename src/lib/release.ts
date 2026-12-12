@@ -9,7 +9,20 @@ export type Release = {
   notesUrl: string;
   pkg?: Asset;
   dmg?: Asset;
+  /** From the release notes' "**Security:**" line, written by the release's
+   *  VirusTotal step only when no engine flags any file. */
+  virusTotal?: VirusTotal;
 };
+export type VirusTotal = { flagged: number; engines: number; reports: { label: string; url: string }[] };
+
+function virusTotal(body: string): VirusTotal | undefined {
+  const line = body.split('\n').find((l) => l.startsWith('**Security:**'));
+  const m = line?.match(/(\d+)\/(\d+) engines flagged/);
+  if (!line || !m) return undefined;
+  const reports = [...line.matchAll(/\[(\.\w+)\]\((https:\/\/www\.virustotal\.com\/[^)\s]+)\)/g)]
+    .map(([, label, url]) => ({ label, url }));
+  return reports.length ? { flagged: Number(m[1]), engines: Number(m[2]), reports } : undefined;
+}
 
 let pending: Promise<Release> | undefined;
 
@@ -43,6 +56,7 @@ async function load(): Promise<Release> {
     notesUrl: r.html_url,
     pkg: asset('.pkg'),
     dmg: asset('.dmg'),
+    virusTotal: virusTotal(r.body ?? ''),
   };
 }
 

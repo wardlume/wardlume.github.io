@@ -9,13 +9,15 @@ import SocialProof from '../components/SocialProof.astro';
 import { site, pricing } from '../site.config';
 import { trialLength } from '../lib/trial';
 import { releases } from '../lib/changelog';
-import { totalDownloads } from '../lib/release';
+import { latestRelease, totalDownloads } from '../lib/release';
 
 const paid = pricing.mode === 'paid';
 const p = pricing.paid;
 const buyHref = p.checkoutURL || '/support#contact';
 const downloads = (await totalDownloads()) + site.downloads.extra;
 const showDownloads = site.downloads.show && downloads >= site.downloads.minimum;
+// VirusTotal result of the latest release (absent until its scan is in the notes).
+const vt = (await latestRelease()).virusTotal;
 
 // Release history from the public changelog: the total, the first release,
 // and the newest feature releases (x.y.0) as milestones.
@@ -59,7 +61,19 @@ const useCases = [
         {paid && <a class="btn btn-ghost btn-pill" href={buyHref}>Buy now</a>}
       </div>
       <p class="fine">{paid ? `Free for ${trialLength(p.trialHours)}, then ${p.price} to keep it.` : 'Free for personal use.'}</p>
-      {showDownloads && <div class="hero-proof"><SocialProof variant={site.downloads.variant} count={downloads} /></div>}
+      <div class="hero-proof">
+        {showDownloads && <SocialProof variant={site.downloads.variant} count={downloads} />}
+        <a class="proof-item" href="/download#security">
+          <Icon name="seal" size={30} />
+          <span>Notarized<br />by Apple</span>
+        </a>
+        {vt && (
+          <a class="proof-item" href={vt.reports[0].url} target="_blank" rel="noopener" title="VirusTotal report">
+            <Icon name="shield" size={30} />
+            <span>{vt.flagged} flags on<br />VirusTotal</span>
+          </a>
+        )}
+      </div>
     </div>
 
     <!-- The working demo: click Activate Ward, then try to type -->
@@ -155,6 +169,10 @@ const useCases = [
     <Icon name="shield" size={44} />
     <h2>Private by design.</h2>
     <p class="sub">Wardlume can’t reach the internet; macOS enforces it. No accounts, no analytics. And Touch ID, your Apple Watch or Force Quit always get you back.</p>
+    <p class="badges">
+      <a class="badge" href="/download#security"><Icon name="seal" size={16} />Notarized by Apple</a>
+      {vt && <a class="badge" href={vt.reports[0].url} target="_blank" rel="noopener"><Icon name="shield" size={16} />{vt.flagged} flags on VirusTotal</a>}
+    </p>
     <p class="links"><a href="/privacy">Privacy ›</a><a href="/safety">Safety guide ›</a></p>
   </section>
 
@@ -209,8 +227,23 @@ const useCases = [
   .hero .lead { margin: 20px 0 0; max-width: 470px; }
   .hero .cta { margin-top: 34px; }
   .fine { margin: 16px 0 0; font-size: 0.88rem; color: var(--faint); }
-  .hero-proof { margin-top: 28px; }
-  .hero-proof :global(.sp-laurel) { margin: 0; }
+  /* Proof row: download laurel · notarized · VirusTotal, split by thin lines */
+  .hero-proof { margin-top: 28px; display: flex; align-items: center; flex-wrap: wrap; row-gap: 16px; }
+  .hero-proof :global(.sp-laurel) { margin: 0; gap: 2px; }
+  .hero-proof :global(.sp-laurel .branch) { width: 28px; height: 46px; }
+  .hero-proof :global(.sp-laurel span) { font-size: 0.66rem; letter-spacing: 0.12em; }
+  .hero-proof :global(.sp-laurel b) { font-size: 1.8rem; }
+  .proof-item { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--border-strong);
+    display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--accent-2); text-decoration: none; }
+  .proof-item span { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: center; line-height: 1.35; }
+  .proof-item:hover span { color: var(--text); }
+  @media (max-width: 479px) {
+    .hero-proof :global(.sp-laurel .branch) { width: 22px; height: 38px; }
+    .hero-proof :global(.sp-laurel b) { font-size: 1.5rem; }
+    .hero-proof :global(.sp-laurel span), .proof-item span { font-size: 0.6rem; letter-spacing: 0.08em; }
+    .proof-item { margin-left: 10px; padding-left: 10px; }
+    .proof-item :global(.icon) { width: 26px !important; height: 26px !important; }
+  }
 
   .shot { position: relative; min-width: 0; }
   .watch {
@@ -283,7 +316,13 @@ const useCases = [
   .vis kbd { min-width: 52px; height: 52px; font-size: 1.35rem; font-weight: 500; border-radius: 10px; background: var(--surface); }
 
   /* Privacy */
-  .privacy :global(.icon) { margin: 0 auto; color: var(--accent); stroke-width: 1.5; }
+  .privacy > :global(.icon) { margin: 0 auto; color: var(--accent); stroke-width: 1.5; }
+  .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 22px 0 0; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: var(--surface);
+    color: var(--accent-2); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+  .badge :global(.icon) { color: var(--accent); }
+  .badge:hover { border-color: var(--accent); }
   .privacy h2 { margin: 20px 0 0; }
   .privacy .sub { max-width: 640px; margin: 20px auto 0; }
   .links { margin: 22px 0 0; display: flex; justify-content: center; gap: 32px; font-size: 1.05rem; }
