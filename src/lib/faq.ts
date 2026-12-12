@@ -28,11 +28,6 @@ export const faqGroups: FaqGroup[] = [
         link: { href: '/docs/unlocking', label: 'Unlocking guide' },
       },
       {
-        q: 'macOS says “Wardlume is damaged”',
-        a: 'It isn’t; macOS quarantines downloads that aren’t notarized yet. Clear the flag once:',
-        cmd: 'xattr -dr com.apple.quarantine /Applications/Wardlume.app',
-      },
-      {
         q: '“The ward used Clear glass”',
         a: 'You picked Live glass, but Screen Recording is off (or was turned off while you were away). The ward used the see-through Clear glass instead and stayed locked. Turn it back on in <b>System Settings → Privacy &amp; Security → Screen Recording</b>, or pick Clear glass in <b>Settings → Overview → Ward look</b>.',
       },

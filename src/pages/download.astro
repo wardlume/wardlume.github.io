@@ -28,7 +28,7 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
               </>
             ) : <a class="btn btn-primary" href={site.links.releases}>Download from GitHub Releases</a>}
           </li>
-          <li>Open the installer. The first time Wardlume opens, macOS asks you to approve it: <a href="#first-launch">one extra click</a>.</li>
+          <li>Open the installer and click through it. Wardlume lands in Applications and opens.</li>
           <li>Follow the guided setup: two permissions, about a minute.</li>
         </ol>
       </section>
@@ -69,15 +69,9 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
         <h3>Updating</h3>
         <p class="muted small">Wardlume updates itself: choose <b>Check for Updates…</b> from the menu-bar icon.</p>
       </div>
-      <div class="card" id="first-launch">
-        <h3>First launch: one extra click</h3>
-        <p class="muted small">The first time you open a direct download, macOS asks you to approve Wardlume. Once:</p>
-        <ol class="plain small muted">
-          <li>Open Wardlume, and click <b>Done</b> in the message that it can’t be verified.</li>
-          <li>Open <b>System Settings → Privacy &amp; Security</b> and scroll to <b>Security</b>.</li>
-          <li>Next to the message about Wardlume, click <b>Open Anyway</b>, then confirm with <b>Open Anyway</b> and your password or Touch ID.</li>
-        </ol>
-        <p class="muted small">macOS says “damaged” instead? <a href="/faq#troubleshooting">Here’s the one-line fix</a>.</p>
+      <div class="card">
+        <h3>Notarized by Apple</h3>
+        <p class="muted small">Wardlume is signed with a verified Apple Developer ID and notarized by Apple, which checks every release for known malware. It opens without security warnings.</p>
       </div>
     </section>
   </div>
