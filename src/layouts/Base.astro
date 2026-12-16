@@ -18,7 +18,9 @@ interface Props {
   /** Keep this page out of search results (404). */
   noindex?: boolean;
 }
-const { title, description = site.description, image = '/og.png', article = false, exactTitle = false, jsonLd: extraLd = [], noindex = false } = Astro.props;
+// Social networks cache previews by URL: raise ?v= whenever public/og.png changes.
+const defaultImage = '/og.png?v=2';
+const { title, description = site.description, image = defaultImage, article = false, exactTitle = false, jsonLd: extraLd = [], noindex = false } = Astro.props;
 const fullTitle = title
   ? (exactTitle ? title : `${title} · ${site.name}`)
   : `${site.name} — ${site.tagline.replace(/\.$/, '')}`;
@@ -42,7 +44,7 @@ const appLd = {
   offers: { '@type': 'Offer', price: pricing.mode === 'paid' ? pricing.paid.price.replace(/[^0-9.]/g, '') : '0', priceCurrency: 'USD' },
   author: { '@type': 'Person', name: site.author, url: site.links.author },
   image: abs('/img/icon-512.png'),
-  screenshot: abs('/og.png'),
+  screenshot: abs(defaultImage),
 };
 const siteLd = {
   '@context': 'https://schema.org',
