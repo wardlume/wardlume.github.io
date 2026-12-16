@@ -202,7 +202,7 @@ kbd, .kbd {
 }
 .prose blockquote p:last-child { margin: 0; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
-.prose img { border-radius: var(--radius-sm); }
+.prose img { margin: 1.2em 0; border-radius: var(--radius-sm); }
 
 .callout {
   border: 1px solid var(--border); border-left: 3px solid var(--warn);

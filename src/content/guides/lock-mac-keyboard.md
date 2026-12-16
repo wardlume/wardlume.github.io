@@ -5,7 +5,7 @@ order: 2
 description: macOS can lock the whole screen but not just the keyboard, mouse and trackpad. Here's how to lock input while your apps keep running in view.
 ---
 
-Sometimes you want nobody to type on your Mac, but you still want to see what's on the screen: an AI agent working through a task, a build or test run, a render, a big download.
+macOS can't lock only your Mac's keyboard and mouse: its lock screen always hides the display too. [Wardlume](/) locks the keyboard, mouse and trackpad and keeps the screen visible, so you can still watch an AI agent, a build or test run, a render or a big download.
 
 ## What macOS gives you
 
@@ -26,6 +26,8 @@ Wardlume is a menu-bar app that does exactly that. Press **⌘⇧L** and a see-t
 - **Every monitor is locked**, and the ward shows on the one you cast it from. Unplugging a monitor never unlocks your Mac.
 - **Your Mac stays awake** while the ward is up, so whatever is running keeps running.
 - **Only you can unlock it**, with Touch ID, your Apple Watch or your password.
+
+<img src="/img/ward-blocked-touch.webp" alt="Wardlume blocking a touch: work stays visible behind the Input locked label, and a red badge reads Press Shift-Command-U to unlock" width="1600" height="1000" loading="lazy" />
 
 Wardlume needs two macOS permissions, Accessibility and Input Monitoring, to lock input and notice when someone touches it. [Permissions](/docs/permissions) explains each one.
 

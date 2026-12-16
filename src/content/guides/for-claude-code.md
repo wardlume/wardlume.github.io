@@ -25,6 +25,8 @@ The lock screen solves the hands problem, but it hides your work and doesn't kee
 
 Wardlume is a menu-bar app that locks the keyboard, mouse and trackpad behind a see-through shield. We call it **botsitting**: the agent keeps working in full view, and nobody can touch it.
 
+<img src="/img/ward-agent-running.webp" alt="A coding agent running tests in Terminal, still readable behind Wardlume's see-through ward with the Input locked label" width="1600" height="1000" loading="lazy" />
+
 1. Start the task in Claude Code, in your terminal or IDE.
 2. Press **⌘⇧L**. A see-through ward rises over the screen. Input is locked, and the screen stays readable.
 3. Walk away. Wardlume keeps the Mac awake while the ward is up, so Claude Code keeps working.
