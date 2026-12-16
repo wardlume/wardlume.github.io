@@ -79,11 +79,6 @@ const useCases = [
     <!-- The working demo: click Activate Ward, then try to type -->
     <div class="shot">
       <GlassDemo />
-      <div class="watch" aria-hidden="true">
-        <Icon name="lock" size={30} />
-        <b>Wardlume</b>
-        <span>Double-press<br />to unlock</span>
-      </div>
     </div>
   </section>
 
@@ -245,20 +240,7 @@ const useCases = [
     .proof-item :global(.icon) { width: 26px !important; height: 26px !important; }
   }
 
-  .shot { position: relative; min-width: 0; }
-  .watch {
-    position: absolute; right: -18px; top: -26px; z-index: 2; pointer-events: none; width: 112px; height: 136px; border-radius: 34px; border: 5px solid #3a3a3c;
-    background: #1d1d1f; color: #fff; display: grid; place-content: center; justify-items: center; text-align: center;
-    box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.5);
-  }
-  .watch :global(.icon) { color: #4cc493; stroke-width: 1.8; }
-  .watch b { margin-top: 8px; font-size: 0.8rem; }
-  .watch span { margin-top: 2px; font-size: 0.62rem; line-height: 1.3; color: #a1a1a6; }
-  @media (max-width: 639px) {
-    .watch { width: 76px; height: 92px; border-radius: 24px; right: -6px; top: -18px; }
-    .watch :global(.icon) { width: 20px; height: 20px; }
-    .watch span { display: none; }
-  }
+  .shot { min-width: 0; }
 
   /* Use cases */
   .cases { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
