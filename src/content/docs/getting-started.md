@@ -19,6 +19,8 @@ Get the installer from the [Download](/download) page and open it. The page also
 
 On first launch, a setup window asks for two permissions, Accessibility and Input Monitoring, plus two optional ones you can skip (Screen Recording for the Live glass look, Camera for Intruder photo), one at a time. Each one deep-links to the right System Settings pane and checks itself off live as you grant it. Some grants only apply after a relaunch, so the wizard offers **Quit & Reopen** when needed.
 
+> **On macOS 27.3 or later?** When System Settings asks, choose **Override System Protections**, not Choose Apps. With Choose Apps, Wardlume can't block your keyboard and mouse.
+
 Why each permission is needed: [Permissions](/docs/permissions).
 
 ## 3. Cast your first ward

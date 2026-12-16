@@ -42,6 +42,8 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
       </div>
     </section>
 
+    <p class="callout macos-note"><strong>On macOS 27.3 or later?</strong> When System Settings asks, choose <strong>Override System Protections</strong>, not Choose Apps. With Choose Apps, Wardlume can't block your keyboard and mouse.</p>
+
     <ol class="steps">
       <li class="card"><span class="n">1</span><h2>Download</h2><p class="muted small">The installer{r.pkg && <>, {formatSize(r.pkg.size)}</>}.</p></li>
       <li class="card"><span class="n">2</span><h2>Install</h2><p class="muted small">Click through it. Wardlume lands in Applications and opens.</p></li>
@@ -87,6 +89,7 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   .trust a:hover { color: var(--accent); }
   .trust :global(.icon) { color: var(--accent); stroke-width: 2; }
 
+  .macos-note { margin: 36px 0 0; }
   .steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 14px; }
   @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .steps .card { padding: 20px; }
