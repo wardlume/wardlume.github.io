@@ -17,6 +17,10 @@ The macOS lock screen and Wardlume both stop other people from using your Mac. T
 | Reacts when someone touches it | No | A reaction, plus an optional intruder photo |
 | Other monitors | All hidden | Visible or blacked out, your choice |
 
+Here's a Mac with Wardlume's ward up. Input is locked, and the work stays readable:
+
+<img src="/img/ward-full-screen.webp" alt="Mac screen locked by Wardlume: a Terminal test run stays visible behind the ward, with Input locked and Press Shift-Command-U to unlock" width="1600" height="1000" loading="lazy" />
+
 ## When the lock screen is the right choice
 
 If what's on your screen is private, use the lock screen. Use it as well when you're leaving for the night, closing the lid, or have nothing running.

@@ -6,7 +6,7 @@ import { latestRelease, formatDate, formatSize } from '../lib/release';
 const r = await latestRelease();
 const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
 ---
-<Base title="Download" description={`Download Wardlume ${r.version} for macOS. Install with the .pkg installer or the .dmg.`}>
+<Base title="Download Wardlume for Mac" exactTitle description={`Download Wardlume ${r.version} for macOS. Install with the .pkg installer or the .dmg.`}>
   <div class="container page">
     <section class="top">
       <img src="/img/icon-512.png" alt="Wardlume app icon" width="88" height="88" />

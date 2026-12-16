@@ -22,7 +22,7 @@ const paidFaq = [
     a: 'Only through a small, separate license helper, which talks to Wardlume\'s own license server: once to start the trial, when you activate a key, and about once a week after that. It sends an anonymous ID for your Mac, plus the key and your Mac\'s name when you activate. Wardlume itself stays blocked from the internet. Between checks it works offline, for up to 45 days. See <a href="/privacy">Privacy</a>.' },
 ];
 ---
-<Base title="Pricing" description={free
+<Base title={free ? 'Wardlume pricing' : 'Wardlume pricing: free trial, then pay once'} exactTitle description={free
   ? 'Wardlume is free for personal and other noncommercial use. Sponsor its development, or ask about a commercial license.'
   : `Try Wardlume free for ${trialLength(p.trialHours)}, then buy once: ${p.price} for up to ${p.macs} of your Macs, every update included.`}>
   <div class="container page">
