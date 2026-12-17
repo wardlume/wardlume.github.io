@@ -7,6 +7,13 @@ description: macOS can lock the whole screen but not just the keyboard, mouse an
 
 macOS can't lock only your Mac's keyboard and mouse: its lock screen always hides the display too. [Wardlume](/) locks the keyboard, mouse and trackpad and keeps the screen visible, so you can still watch an AI agent, a build or test run, a render or a big download.
 
+## How to lock your Mac keyboard and mouse
+
+1. [Download Wardlume](/download) and open the installer. Every feature is free during the trial.
+2. Allow **Accessibility** and **Input Monitoring** when the setup window asks. On macOS 27.3 or later, choose **Override System Protections**.
+3. Press **⌘⇧L**. The keyboard, mouse and trackpad lock, and the screen stays visible.
+4. To unlock, use Touch ID or your Apple Watch, or press **⌘⇧U** and enter your password.
+
 ## What macOS gives you
 
 macOS has several ways to lock your Mac:
