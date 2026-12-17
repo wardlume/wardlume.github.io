@@ -1,5 +1,5 @@
 ---
-title: 'macOS 27.3 changed how Mac apps get Accessibility and Screen Recording'
+title: 'macOS 27.3 Accessibility and Screen Recording changes'
 description: What changed in System Settings on macOS 27.3, which option to pick for apps like Wardlume, and how developers can handle it with PermissionPilot.
 date: 2026-12-17
 ---

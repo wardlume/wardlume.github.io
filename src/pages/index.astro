@@ -101,6 +101,7 @@ const useCases = [
     <div>
       <h2>Your screen stays on.<br /><span class="dim">Your input doesn’t.</span></h2>
       <p class="sub">The lock screen hides your work and lets your Mac sleep. Wardlume blocks only the hands.</p>
+      <p class="links"><a href="/lock-mac-keyboard">Lock keyboard and mouse ›</a><a href="/for-claude-code">Use it with Claude Code ›</a><a href="/vs-mac-lock-screen">Full comparison ›</a></p>
     </div>
     <div class="table-card">
       <table class="cmp">
@@ -255,6 +256,7 @@ const useCases = [
   .why { display: grid; gap: 40px; align-items: center; }
   @media (min-width: 900px) { .why { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; } }
   .why .sub { margin: 18px 0 0; max-width: 440px; font-size: 1.1rem; line-height: 1.5; }
+  .why .links { justify-content: flex-start; flex-wrap: wrap; gap: 10px 24px; }
   .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px clamp(18px, 3vw, 32px) 8px; box-shadow: var(--shadow); }
   .cmp { width: 100%; border-collapse: collapse; }
   .cmp th { padding: 0 0 12px; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-align: center; }

@@ -3,8 +3,15 @@
 > Wardlume is a macOS menu-bar app for "botsitting": it locks the keyboard, mouse, and trackpad behind an animated glass shield while the screen stays visible, so AI coding agents (Claude Code, Codex, Cursor) and other long-running work keep going in full view while you step away. Unlock with Touch ID, Apple Watch, or your password. Free trial, then a one-time Wardlume Pro Lifetime license for up to 2 Macs. The app itself has no network access, analytics, or accounts; a separate sandboxed helper checks the license.
 
 - Requirements: macOS 26.5 or later, Apple Silicon
-- Install: `brew tap arpitagarwal1301/tap && brew trust arpitagarwal1301/tap && brew install --cask wardlume`
+- Install: download the `.pkg` installer or the `.dmg` from https://wardlume.shipronin.com/download
 - Default shortcuts: ⌘⇧L activate, ⌘⇧U unlock. ⌘⌥Esc (Force Quit) always works.
+
+## Guides
+- [Lock your Mac's keyboard and mouse, keep the screen on](https://wardlume.shipronin.com/lock-mac-keyboard): what macOS can and can't lock, and how to lock only the input
+- [Lock your Mac while Claude Code runs](https://wardlume.shipronin.com/for-claude-code): keep an agent working while you step away; also covers Codex and Cursor
+- [Wardlume vs the macOS lock screen](https://wardlume.shipronin.com/vs-mac-lock-screen): side-by-side comparison, and when to use each
+- [How to keep your Mac awake while AI agents run](https://wardlume.shipronin.com/blog/keep-mac-awake-ai-agents): caffeinate, energy settings, closing the lid
+- [macOS 27.3 Accessibility and Screen Recording changes](https://wardlume.shipronin.com/blog/macos-27-3-permissions): which option to pick in System Settings
 
 ## Pages
 - [Home](https://wardlume.shipronin.com/): overview, features, pricing

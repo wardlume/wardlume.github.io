@@ -42,3 +42,4 @@ Why each permission is needed: [Permissions](/docs/permissions).
 - Pick your intruder reaction: [Intruder reactions](/docs/reactions)
 - Auto-ward when idle and launch at login: [Automation](/docs/automation)
 - Multiple monitors: [Displays & gestures](/docs/displays)
+- Guides: [Lock your Mac while Claude Code runs](/for-claude-code), [Lock only the keyboard and mouse](/lock-mac-keyboard) and [Wardlume vs the macOS lock screen](/vs-mac-lock-screen)
