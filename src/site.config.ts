@@ -13,7 +13,7 @@ export const site = {
   description:
     "Wardlume locks your Mac's keyboard, mouse and trackpad behind a glass shield while AI agents keep working in view. Unlock with Touch ID or Apple Watch.",
   author: 'Arpit Agarwal',
-  requirements: 'macOS Tahoe 26+ · Apple Silicon',
+  requirements: 'macOS 26.5 or later · Apple Silicon',
 
   // Public storefront repo: releases, issues, discussions, and the canonical
   // CHANGELOG / SAFETY / PRIVACY / TERMS that the site renders.
