@@ -5,7 +5,7 @@ order: 5
 icon: monitor
 summary:
   - "Input is locked on every monitor; the ward shows on the one you cast it from."
-  - "Other monitors: Show as-is (default) or Black out."
+  - "Other monitors: Show lock (default) or Black out."
   - "Unplugging a monitor never unlocks. System gestures are blocked by default."
 ---
 
@@ -17,7 +17,7 @@ The ward appears on the **display you activate it from** (the one under your cur
 
 For the other monitors, choose:
 
-- **Show as-is** (default): they stay visible, so you can keep an eye on logs or a second agent.
+- **Show lock** (default): they stay visible behind a see-through "Input locked" screen, so you can keep an eye on logs or a second agent.
 - **Black out**: they go dark while warded.
 
 ## Plugging and unplugging

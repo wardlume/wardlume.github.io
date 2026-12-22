@@ -22,7 +22,7 @@ Wardlume needs **two** permissions, Accessibility and Input Monitoring. Screen R
 
 ## Ward looks: Clear glass and Live glass
 
-- **Clear glass** (default, no permission): the see-through "Input locked" screen, up the whole time, on every monitor set to *Show as-is*. Your agents stay visible behind it. A touch asks your Apple Watch to unlock.
+- **Clear glass** (default, no permission): the see-through "Input locked" screen, up the whole time, on every monitor unless you choose *Black out*. Your agents stay visible behind it. A touch asks your Apple Watch to unlock.
 - **Live glass** (needs Screen Recording): the animated refracting glass. Pick it in **Settings → Overview → Ward look** or the menu bar's **Ward look** menu. Wardlume explains what Screen Recording is for before macOS asks, and switches once the grant takes effect (after one **Quit & Reopen**).
 - **On low battery**, Live glass switches to Clear glass by itself (15% by default, or off), even while locked, and back when you plug in.
 
