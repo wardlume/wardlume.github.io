@@ -10,29 +10,13 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   <div class="container page">
     <section class="top">
       <img src="/img/icon-512.png" alt="Wardlume app icon" width="88" height="88" />
-      <span class="eyebrow">Download</span>
-      <h1>Wardlume {r.version !== 'latest' && r.version}</h1>
-      <p class="muted meta">{r.date && <>Released {formatDate(r.date)} · </>}{site.requirements} · <a href={r.notesUrl}>Release notes</a></p>
+      <h1 id="title">Download Wardlume</h1>
 
       {r.pkg ? (
-        <a class="btn btn-primary get" id="get" href={r.pkg.url}>Download Wardlume {r.version} <span class="size">{formatSize(r.pkg.size)}</span></a>
+        <a class="btn btn-primary get" id="get" href={r.pkg.url}>Download <span class="size">{formatSize(r.pkg.size)}</span></a>
       ) : <a class="btn btn-primary get" href={site.links.releases}>Download from GitHub Releases</a>}
-
-      <p class="started" id="started" role="status" hidden>Your download is starting. Nothing happening? Use the button above.</p>
-
-      {files.length > 0 && (
-        <div class="alt small">
-          {r.dmg && <>or the <a href={r.dmg.url}>disk image (.dmg)</a></>}
-          {files.some((f) => f.sha256) && (
-            <details class="sums">
-              <summary>SHA-256</summary>
-              <div class="sum-box">
-                {files.filter((f) => f.sha256).map((f) => <p><b>{f.name}</b><code>{f.sha256}</code></p>)}
-              </div>
-            </details>
-          )}
-        </div>
-      )}
+      {r.pkg && <p class="started" id="started" role="status" hidden>Nothing happening? <a href={r.pkg.url}>Download again</a></p>}
+      <p class="muted small meta">{site.requirements}</p>
 
       <div class="trust" id="security">
         <span><Icon name="seal" size={18} />Notarized by Apple</span>
@@ -45,28 +29,46 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
     </section>
 
     <ol class="steps">
-      <li class="card"><span class="n">1</span><h2>Download</h2><p class="muted small">The installer{r.pkg && <>, {formatSize(r.pkg.size)}</>}.</p></li>
-      <li class="card"><span class="n">2</span><h2>Install</h2><p class="muted small">Click through it. Wardlume lands in Applications and opens.</p></li>
-      <li class="card"><span class="n">3</span><h2>Set up</h2><p class="muted small">Two permissions, about a minute. <a href="/docs/permissions">Why each one?</a></p><p class="muted small tip"><strong>macOS 27.3 or later:</strong> choose <strong>Override System Protections</strong>, not Choose Apps, or Wardlume can't block your keyboard and mouse.</p></li>
+      <li class="card"><span class="n">1</span><h2>Open the file</h2><p class="muted small">It’s in your Downloads folder.</p></li>
+      <li class="card"><span class="n">2</span><h2>Install</h2><p class="muted small">Click through it. Wardlume opens by itself.</p></li>
+      <li class="card"><span class="n">3</span><h2>Allow two permissions</h2><p class="muted small">About a minute. <a href="/docs/permissions">Why each one?</a></p></li>
     </ol>
+    <p class="tip small muted">On macOS 27.3 or later, choose <strong>Override System Protections</strong> when asked.</p>
 
-    <p class="notes small muted">
-      <span><Icon name="refresh" size={16} />Updates itself</span>
-      <span><Icon name="fingerprint" size={16} />Touch ID or Apple Watch recommended</span>
-      <span><Icon name="history" size={16} /><a href={site.links.releases}>All versions</a></span>
-    </p>
+    <!-- For the few who look for them -->
+    <div class="details small">
+      {r.date && <span>Version {r.version}, {formatDate(r.date)}</span>}
+      <a href={r.notesUrl}>Release notes</a>
+      {r.dmg && <a href={r.dmg.url}>Disk image (.dmg)</a>}
+      <a href={site.links.releases}>All versions</a>
+      {files.some((f) => f.sha256) && (
+        <details class="sums">
+          <summary>SHA-256</summary>
+          <div class="sum-box">
+            {files.filter((f) => f.sha256).map((f) => <p><b>{f.name}</b><code>{f.sha256}</code></p>)}
+          </div>
+        </details>
+      )}
+    </div>
   </div>
 </Base>
 
 <script>
+  import { isPhone } from '../lib/visitor';
+  // Once the installer is on its way, the page says so and the button steps aside.
+  const button = document.getElementById('get');
+  if (!isPhone) button?.addEventListener('click', () => {
+    document.getElementById('title')!.textContent = 'Your download is starting';
+    document.getElementById('started')!.hidden = false;
+    button.hidden = true;
+  });
   // /download#start (the site's Download buttons, on a Mac) starts the installer.
   // Waits for the page to load so the click is counted like any other, and drops
   // the hash so a refresh or Back doesn't download again.
   const start = () => {
-    const get = document.getElementById('get');
-    if (location.hash !== '#start' || !get) return;
+    const get = button;
+    if (location.hash !== '#start' || !get || isPhone) return;
     history.replaceState(null, '', location.pathname + location.search);
-    document.getElementById('started')!.hidden = false;
     // Counted apart from a click on the button itself.
     const { goatcounterClick, goatcounterTitle } = get.dataset;
     get.dataset.goatcounterClick = 'download-pkg-auto';
@@ -83,18 +85,18 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   .page { padding-top: 64px; padding-bottom: 56px; max-width: 860px; }
   .top { text-align: center; }
   .top img { display: block; margin: 0 auto 18px; border-radius: 20px; box-shadow: var(--shadow); }
-  .top h1 { margin: 4px 0 8px; font-size: clamp(2rem, 5vw, 3rem); }
-  .meta { margin: 0 0 28px; }
+  .top h1 { margin: 4px 0 24px; font-size: clamp(2rem, 5vw, 3rem); }
+  .meta { margin: 14px 0 0; }
   .get { font-size: 1.05rem; padding: 14px 26px; border-radius: 14px; }
+  .get[hidden] { display: none; }
   .size { font-weight: 500; opacity: 0.65; margin-left: 6px; }
 
-  /* .dmg link and checksums; the checksums open as a small panel under the line */
-  .alt { position: relative; margin-top: 10px; color: var(--faint); }
-  .alt > * + details::before { content: ' · '; }
-  .sums { display: inline; }
-  .sums summary { display: inline; cursor: pointer; color: var(--accent); list-style: none; }
+  /* Version, other downloads and checksums, in one quiet line. The checksums open above it. */
+  .details { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 40px;
+    padding-top: 20px; border-top: 1px solid var(--border); color: var(--faint); }
+  .sums summary { cursor: pointer; color: var(--accent); list-style: none; }
   .sums summary::-webkit-details-marker { display: none; }
-  .sum-box { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); top: calc(100% + 8px);
+  .sum-box { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(100% + 8px);
     width: min(600px, 92vw); text-align: left; background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 12px 14px; }
   .sum-box p { margin: 0; }
@@ -115,20 +117,17 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   .steps .card { padding: 20px; }
   .steps h2 { font-size: 1.1rem; margin: 0 0 4px; }
   .steps p { margin: 0; }
-  .steps .tip { margin-top: 10px; }
-  .started { margin: 14px 0 0; color: var(--accent-2); font-weight: 600; }
+  .tip { margin: 18px 0 0; text-align: center; }
+  .started { margin: 0; }
   .n { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-bottom: 12px;
     border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); font-size: 0.8rem; font-weight: 700; }
 
   @media (max-width: 719px) {
     .steps .card { display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; padding: 16px; }
-    .n { grid-row: span 3; margin: 0; }
+    .n { grid-row: span 2; margin: 0; }
   }
   @media (max-width: 479px) {
     .trust { flex-wrap: nowrap; }
     .trust > * { padding: 7px 8px; font-size: 0.75rem; gap: 5px; white-space: nowrap; }
   }
-  .notes { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 26px; margin: 26px 0 0; }
-  .notes span { display: inline-flex; align-items: center; gap: 6px; }
-  .notes :global(.icon) { color: var(--accent); }
 </style>
