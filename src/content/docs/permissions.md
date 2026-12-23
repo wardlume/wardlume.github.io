@@ -16,7 +16,9 @@ Wardlume needs **two** permissions, Accessibility and Input Monitoring. Screen R
 | **Accessibility** | Install the input lock that blocks the keyboard, mouse, and trackpad. |
 | **Input Monitoring** | Notice intrusion attempts so the ward can react. |
 | **Screen Recording** (optional) | Only for the **Live glass** look, a refracting glass over your desktop. Frames go straight to the overlay and are never saved or transmitted. The default **Clear glass** doesn't need it: it's a see-through window, and macOS draws your desktop beneath it. |
-| **Camera** (optional) | Only for [Intruder photo](/docs/intruder-photo), off by default: one photo when someone fails to unlock. Skip it in setup and Wardlume never uses the camera. |
+| **Camera** (optional) | Only for [Intruder photo](/docs/intruder-photo), for a photo when someone keeps touching your locked Mac or fails to unlock it. Without this permission, Wardlume never uses the camera. |
+
+**Blocking voice apps needs no permission.** Wardlume mutes the microphone but never listens to it.
 
 **Keeping your Mac awake needs no permission.** It's a standard power assertion (the same mechanism as `caffeinate`), held only while warded.
 

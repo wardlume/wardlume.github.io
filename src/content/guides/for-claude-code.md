@@ -39,7 +39,7 @@ You're exactly where you left off, with the agent's output on screen.
 - **Keep the lid open.** Closing a MacBook's lid still sleeps it, and sleep ends the ward. That's deliberate: a lock never outlives sleep.
 - **Forget to lock?** Turn on [Auto-ward when idle](/docs/automation). It casts the ward after 1–15 minutes without input, with a 10-second countdown first.
 - **Several monitors?** Input is locked on all of them. The other monitors can [stay visible](/docs/displays), so you can keep an eye on logs or a second agent.
-- **Someone tried anyway?** Wardlume can show a [reaction](/docs/reactions) and, if you turn it on, take an [intruder photo](/docs/intruder-photo).
+- **Someone tried anyway?** Wardlume can show a [reaction](/docs/reactions) and, if you allow the camera, take an [intruder photo](/docs/intruder-photo).
 - **Stuck?** **⌘⌥Esc → Force Quit** always works, because macOS reserves that shortcut. See the [Safety guide](/safety).
 
 ## Works with Codex, Cursor and any other agent

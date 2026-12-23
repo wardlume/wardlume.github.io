@@ -27,4 +27,4 @@ Anyone at the keyboard can use it, so leave it off unless you want a guaranteed 
 
 ## Reset all settings
 
-**Reset all** returns shortcuts, reactions, automation, displays, and gestures to their defaults. Your custom images and sound, update choices, and permissions are kept.
+**Reset all** returns shortcuts, reactions, automation, displays, gestures, and appearance to their defaults. Your custom images and sound, Intruder photo, update choices, and permissions are kept.

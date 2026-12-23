@@ -5,7 +5,7 @@ order: 6.5
 icon: shield
 summary:
   - "The app can’t reach the internet: macOS blocks it, with no network entitlement."
-  - "No screen capture by default, no recordings saved, camera off unless you turn on Intruder photo."
+  - "No screen capture by default, no recordings saved, camera off unless Intruder photo takes a picture."
   - "Only two separate, sandboxed helpers go online: the updater, which sends nothing about you, and the license helper, which sends an anonymous ID for your Mac."
 ---
 
@@ -16,7 +16,8 @@ summary:
 | **Internet access** | **Blocked by macOS.** Wardlume runs in Apple's App Sandbox with no network entitlement, so macOS refuses every connection it tries. |
 | **Screen capture** | **None by default.** The Clear glass look captures nothing. Only if you choose Live glass, and only while warded, it draws your live desktop through the glass. |
 | **Recordings saved** | **None.** Frames go straight to the GPU and are never written to disk. |
-| **Camera** | **Off** unless you turn on [Intruder photo](/docs/intruder-photo). Then only on a failed unlock, with photos kept on this Mac. |
+| **Camera** | **Off** until you allow it for [Intruder photo](/docs/intruder-photo). Then only when someone keeps touching your locked Mac or fails to unlock it, with photos kept on this Mac. |
+| **Microphone** | **Never listened to.** Wardlume mutes it while the ward is up, so voice apps can't be used around the lock. |
 
 ## Verify it yourself
 

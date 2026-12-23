@@ -119,7 +119,7 @@ export const pricing: {
       'The see-through ward on every display',
       'Touch ID, password & Apple Watch unlock',
       'Live glass look',
-      'Intruder photo of failed unlocks',
+      'Intruder photo of anyone who tries to get in',
       'Auto-ward when you go idle',
       'Character reaction packs',
       'Every future update',

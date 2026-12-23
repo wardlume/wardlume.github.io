@@ -74,7 +74,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Does Wardlume take photos of people?',
-        a: 'Only if you turn on <b>Intruder photo</b> (off by default), and then only when someone <b>fails to unlock</b>: a wrong Touch ID until macOS gives up, or a wrong password. Never when they just cancel, and never covertly: the camera light always shows and the glass says “Failed unlocks are photographed”. Photos stay on your Mac (the app has no internet access) and are deleted after 30 days by default. See <a href="/docs/intruder-photo">Intruder photo</a>.',
+        a: 'Only if you allow the camera for <b>Intruder photo</b>, and then only when someone <b>keeps touching your locked Mac</b> or <b>fails to unlock it</b>. Never when they just cancel, and never covertly: the camera light always shows, a small note on the ward says so, and they see their own photo. Photos stay on your Mac (the app has no internet access) and are deleted after 30 days by default. See <a href="/docs/intruder-photo">Intruder photo</a>.',
       },
       {
         q: 'Does Wardlume collect any data?',
