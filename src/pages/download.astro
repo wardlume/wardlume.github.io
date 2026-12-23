@@ -15,8 +15,10 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
       <p class="muted meta">{r.date && <>Released {formatDate(r.date)} · </>}{site.requirements} · <a href={r.notesUrl}>Release notes</a></p>
 
       {r.pkg ? (
-        <a class="btn btn-primary get" href={r.pkg.url}>Download Wardlume {r.version} <span class="size">{formatSize(r.pkg.size)}</span></a>
+        <a class="btn btn-primary get" id="get" href={r.pkg.url}>Download Wardlume {r.version} <span class="size">{formatSize(r.pkg.size)}</span></a>
       ) : <a class="btn btn-primary get" href={site.links.releases}>Download from GitHub Releases</a>}
+
+      <p class="started" id="started" role="status" hidden>Your download is starting. Nothing happening? Use the button above.</p>
 
       {files.length > 0 && (
         <div class="alt small">
@@ -42,12 +44,10 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
       </div>
     </section>
 
-    <p class="callout macos-note"><strong>On macOS 27.3 or later?</strong> When System Settings asks, choose <strong>Override System Protections</strong>, not Choose Apps. With Choose Apps, Wardlume can't block your keyboard and mouse.</p>
-
     <ol class="steps">
       <li class="card"><span class="n">1</span><h2>Download</h2><p class="muted small">The installer{r.pkg && <>, {formatSize(r.pkg.size)}</>}.</p></li>
       <li class="card"><span class="n">2</span><h2>Install</h2><p class="muted small">Click through it. Wardlume lands in Applications and opens.</p></li>
-      <li class="card"><span class="n">3</span><h2>Set up</h2><p class="muted small">Two permissions, about a minute. <a href="/docs/permissions">Why each one?</a></p></li>
+      <li class="card"><span class="n">3</span><h2>Set up</h2><p class="muted small">Two permissions, about a minute. <a href="/docs/permissions">Why each one?</a></p><p class="muted small tip"><strong>macOS 27.3 or later:</strong> choose <strong>Override System Protections</strong>, not Choose Apps, or Wardlume can't block your keyboard and mouse.</p></li>
     </ol>
 
     <p class="notes small muted">
@@ -57,6 +57,27 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
     </p>
   </div>
 </Base>
+
+<script>
+  // /download#start (the site's Download buttons, on a Mac) starts the installer.
+  // Waits for the page to load so the click is counted like any other, and drops
+  // the hash so a refresh or Back doesn't download again.
+  const start = () => {
+    const get = document.getElementById('get');
+    if (location.hash !== '#start' || !get) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    document.getElementById('started')!.hidden = false;
+    // Counted apart from a click on the button itself.
+    const { goatcounterClick, goatcounterTitle } = get.dataset;
+    get.dataset.goatcounterClick = 'download-pkg-auto';
+    get.dataset.goatcounterTitle = 'Wardlume .pkg, started automatically';
+    get.click();
+    get.dataset.goatcounterClick = goatcounterClick;
+    get.dataset.goatcounterTitle = goatcounterTitle;
+  };
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  addEventListener('hashchange', start);
+</script>
 
 <style>
   .page { padding-top: 64px; padding-bottom: 56px; max-width: 860px; }
@@ -89,18 +110,19 @@ const files = [r.pkg, r.dmg].filter(Boolean) as NonNullable<typeof r.pkg>[];
   .trust a:hover { color: var(--accent); }
   .trust :global(.icon) { color: var(--accent); stroke-width: 2; }
 
-  .macos-note { margin: 36px 0 0; }
   .steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 14px; }
   @media (min-width: 720px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .steps .card { padding: 20px; }
   .steps h2 { font-size: 1.1rem; margin: 0 0 4px; }
   .steps p { margin: 0; }
+  .steps .tip { margin-top: 10px; }
+  .started { margin: 14px 0 0; color: var(--accent-2); font-weight: 600; }
   .n { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-bottom: 12px;
     border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); font-size: 0.8rem; font-weight: 700; }
 
   @media (max-width: 719px) {
     .steps .card { display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; padding: 16px; }
-    .n { grid-row: span 2; margin: 0; }
+    .n { grid-row: span 3; margin: 0; }
   }
   @media (max-width: 479px) {
     .trust { flex-wrap: nowrap; }

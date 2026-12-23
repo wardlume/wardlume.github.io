@@ -128,6 +128,15 @@ const jsonLd = [appLd, siteLd, orgLd, ...extraLd];
             tag(b, `copy-${/brew install/.test(cmd) ? 'brew-install' : /brew/.test(cmd) ? 'brew' : /xattr/.test(cmd) ? 'xattr' : /codesign/.test(cmd) ? 'codesign' : 'other'}-from-${page}`);
           });
           document.querySelectorAll('[role="tab"][id]').forEach((t) => tag(t, `tab-${t.id.replace(/^t-/, '')}-from-${page}`));
+          // Readable names in GoatCounter, instead of the button's HTML. No version in
+          // the installer's name: GoatCounter shows one name per event.
+          document.querySelectorAll('[data-goatcounter-click]').forEach((el) => {
+            if (el.dataset.goatcounterTitle) return;
+            const file = (el.getAttribute('href') || '').match(/\/releases\/download\/.*\.(pkg|dmg|zip)$/);
+            el.dataset.goatcounterTitle = file ? `Wardlume .${file[1]}` : (el.dataset.title || el.textContent).trim().replace(/\s+/g, ' ').slice(0, 80);
+          });
+          // count.js may have loaded first and found nothing to bind. Safe to call twice.
+          window.goatcounter?.bind_events?.();
         });
       </script>
       <script
@@ -146,6 +155,41 @@ const jsonLd = [appLd, siteLd, orgLd, ...extraLd];
     </main>
     <Footer />
     <script>
+      import { isMac, isPhone } from '../lib/visitor';
+      // On a phone, the big Download buttons send the link to a Mac instead: the
+      // share sheet, or a copied link where there is none (Android in-app browsers).
+      // The link's campaign name shows how many of them are opened on a Mac.
+      if (isPhone) {
+        const page = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'home';
+        const url = `${location.origin}/download?utm_campaign=send-to-mac`;
+        for (const a of document.querySelectorAll<HTMLAnchorElement>('a.btn-pill[href="/download"], a#get')) {
+          a.textContent = 'Send to my Mac';
+          a.setAttribute('role', 'button');
+          a.dataset.goatcounterClick = `send-to-mac-from-${page}`;
+          a.dataset.goatcounterTitle = 'Send to my Mac';
+          a.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (navigator.share) {
+              // Rejects when the visitor closes the share sheet.
+              await navigator.share({ title: 'Download Wardlume for Mac', url }).catch(() => {});
+              return;
+            }
+            try {
+              await navigator.clipboard.writeText(url);
+              a.textContent = 'Link copied';
+              setTimeout(() => (a.textContent = 'Send to my Mac'), 2000);
+            } catch { prompt('Copy this link and open it on your Mac:', url); }
+          });
+        }
+      }
+      // On a Mac, a Download button starts the installer: /download#start does it.
+      // Everyone else gets the plain page.
+      if (isMac) {
+        document.addEventListener('click', (e) => {
+          const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href="/download"]');
+          if (a) a.href = '/download#start';
+        }, true);
+      }
       // Copy buttons: <button class="copy" data-copy="text">
       document.addEventListener('click', async (e) => {
         const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-copy]');

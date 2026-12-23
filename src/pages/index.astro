@@ -60,7 +60,7 @@ const useCases = [
         <a class="btn btn-primary btn-pill" href="/download">{paid ? 'Download free trial' : 'Download for Mac'}</a>
         {paid && <a class="btn btn-ghost btn-pill" href={buyHref}>Buy now</a>}
       </div>
-      <p class="fine">{paid ? `Free for ${trialLength(p.trialHours)}, then ${p.price} to keep it.` : 'Free for personal use.'}</p>
+      <p class="fine">{paid ? `Free for ${trialLength(p.trialHours)}, then ${p.price} to keep it.` : 'Free for personal use.'}<br />{site.requirements}</p>
       <div class="hero-proof">
         {showDownloads && <SocialProof variant={site.downloads.variant} count={downloads} />}
         <a class="proof-item" href="/download#security">
@@ -97,7 +97,7 @@ const useCases = [
   </section>
 
   <!-- Why not the lock screen -->
-  <section class="section-gap container why" id="why">
+  <section class="section-gap container why" id="why" data-seen="comparison">
     <div>
       <h2>Your screen stays on.<br /><span class="dim">Your input doesn’t.</span></h2>
       <p class="sub">The lock screen hides your work and lets your Mac sleep. Wardlume blocks only the hands.</p>
@@ -117,10 +117,11 @@ const useCases = [
         </tbody>
       </table>
     </div>
+    <p class="why-cta"><a class="btn btn-primary btn-pill" href="/download" data-goatcounter-click="cta-download-from-comparison">{paid ? 'Download free trial' : 'Download for Mac'}</a></p>
   </section>
 
   <!-- Features -->
-  <section class="section-gap container">
+  <section class="section-gap container" data-seen="features">
     <h2 id="features" class="anchor">Made for stepping away.</h2>
     <div class="bento">
       <div class="tile reactions">
@@ -161,7 +162,7 @@ const useCases = [
   </section>
 
   <!-- Privacy -->
-  <section class="section-gap container center privacy">
+  <section class="section-gap container center privacy" data-seen="privacy">
     <Icon name="shield" size={44} />
     <h2>Private by design.</h2>
     <p class="sub">Wardlume can’t reach the internet; macOS enforces it. No accounts, no analytics. And Touch ID, your Apple Watch or Force Quit always get you back.</p>
@@ -170,6 +171,21 @@ const useCases = [
       {vt && <a class="badge" href={vt.reports[0].url} target="_blank" rel="noopener"><Icon name="shield" size={16} />{vt.flagged} flags on VirusTotal</a>}
     </p>
     <p class="links"><a href="/privacy">Privacy ›</a><a href="/safety">Safety guide ›</a></p>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section-gap container" id="buy" data-seen="price">
+    <div id="pricing" class="anchor">
+      {paid ? <><h2 class="center price-head">Try it free. Keep it for good.</h2><PriceCard /></> : (
+        <div class="free-card center">
+          <h2>Free for personal use.</h2>
+          <div class="cta center-row">
+            <a class="btn btn-primary btn-pill" href="/download">Download for Mac</a>
+            <a class="link-more" href="/pricing">Support the project ›</a>
+          </div>
+        </div>
+      )}
+    </div>
   </section>
 
   <!-- Release history -->
@@ -190,22 +206,26 @@ const useCases = [
       <p class="links"><a href="/changelog">Full changelog ›</a></p>
     </section>
   )}
-
-  <!-- Pricing -->
-  <section class="section-gap container" id="buy">
-    <div id="pricing" class="anchor">
-      {paid ? <><h2 class="center price-head">Try it free. Keep it for good.</h2><PriceCard /></> : (
-        <div class="free-card center">
-          <h2>Free for personal use.</h2>
-          <div class="cta center-row">
-            <a class="btn btn-primary btn-pill" href="/download">Download for Mac</a>
-            <a class="link-more" href="/pricing">Support the project ›</a>
-          </div>
-        </div>
-      )}
-    </div>
-  </section>
 </Base>
+
+<script>
+  import { track } from '../lib/visitor';
+  // How far visitors get: one anonymous count per section, once it has stayed
+  // on screen for a second (so jumping past it doesn't count).
+  const timers = new Map<Element, number>();
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      clearTimeout(timers.get(target));
+      if (!isIntersecting) continue;
+      timers.set(target, window.setTimeout(() => {
+        seen.unobserve(target);
+        const name = (target as HTMLElement).dataset.seen!;
+        track(`seen-${name}-on-home`, `Reached: ${name}`);
+      }, 1000));
+    }
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('[data-seen]').forEach((s) => seen.observe(s));
+</script>
 
 <style>
   .center { text-align: center; }
@@ -255,6 +275,7 @@ const useCases = [
   /* Compare */
   .why { display: grid; gap: 40px; align-items: center; }
   @media (min-width: 900px) { .why { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; } }
+  .why-cta { grid-column: 1 / -1; margin: 0; text-align: center; }
   .why .sub { margin: 18px 0 0; max-width: 440px; font-size: 1.1rem; line-height: 1.5; }
   .why .links { justify-content: flex-start; flex-wrap: wrap; gap: 10px 24px; }
   .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px clamp(18px, 3vw, 32px) 8px; box-shadow: var(--shadow); }

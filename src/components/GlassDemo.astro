@@ -3,6 +3,7 @@
 // Mac screen; cast the ward, try to touch it, then unlock with "Touch ID" or
 // by clicking the Apple Watch on the corner.
 import Icon from './Icon.astro';
+import { pricing } from '../site.config';
 const packs = [
   { id: 'silent', label: 'Silent Professional' },
   { id: 'wizard', label: 'Wizard', img: '/img/reaction-wizard.jpg' },
@@ -86,9 +87,12 @@ const packs = [
     </div>
   </div>
   <p class="status small muted" aria-live="polite">Click <b>Activate Ward</b>, then try clicking or typing on the screen.</p>
+  <!-- Appears after the first unlock, once they've seen it work. -->
+  <a class="btn btn-primary btn-pill after" href="/download" data-goatcounter-click="cta-download-from-demo" hidden>{pricing.mode === 'paid' ? 'Download free trial' : 'Download for Mac'}</a>
 </div>
 
 <script>
+  import { track } from '../lib/visitor';
   const LINES = [
     '~/orbit main › agent "migrate the billing tests"',
     '✻ Planning: 3 files, 48 tests',
@@ -120,6 +124,7 @@ const packs = [
     const watch = demo.querySelector<HTMLButtonElement>('.watch')!;
     const reaction = demo.querySelector<HTMLImageElement>('.reaction img')!;
     const status = demo.querySelector<HTMLElement>('.status')!;
+    const after = demo.querySelector<HTMLElement>('.after')!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let attempts = 0;
     let wardedAt = 0;
@@ -162,11 +167,14 @@ const packs = [
       if (s === 'warded') {
         attempts = 0;
         wardedAt = performance.now();
+        if (!hold) track('demo-locked', 'Demo: locked');
         status.innerHTML = 'Warded. The agent keeps working. <b>Try clicking or typing</b> on the screen, then use <b>Touch ID</b> or <b>click the watch</b> to get back in.';
         // Visitors rarely think to touch the screen, so play the chosen
         // reaction once by itself shortly after the ward rises.
         if (!hold) previewTimer = window.setTimeout(preview, 650);
       } else {
+        track('demo-unlocked', 'Demo: unlocked');
+        after.hidden = false;
         clearTimeout(hideTimer);
         demo.classList.remove('react', 'nudge');
         status.innerHTML = attempts
@@ -472,5 +480,7 @@ const packs = [
   .touchid:focus-visible { outline: 2px solid #6fe3b4; outline-offset: 3px; }
   .demo[data-state='warded'] .touchid { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
   .demo.react .touchid { opacity: 0; }
+  .after { display: flex; width: fit-content; margin: 14px auto 0; }
+  .after[hidden] { display: none; }
   .status { text-align: center; margin: 14px 0 0; min-height: 1.5em; }
 </style>
