@@ -16,7 +16,7 @@ Earlier macOS versions keep the old steps.
 
 ## If you use Wardlume
 
-The setup wizard walks you through each step and notices when you open the wrong list. The short version is in the [download guide](/download): on macOS 27.3 or later, choose **Override System Protections**, not Choose Apps.
+The setup wizard walks you through each step and notices when you open the wrong list. The short version is in the [setup guide](/docs/getting-started): on macOS 27.3 or later, choose **Override System Protections**, not Choose Apps.
 
 ## If you build Mac apps
 

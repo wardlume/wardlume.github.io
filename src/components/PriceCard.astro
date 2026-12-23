@@ -2,7 +2,7 @@
 // The Wardlume Pro offer, shared by the home page and /pricing. Paid mode only.
 // Same two buttons as the home hero: free trial first, Buy now beside it.
 import Icon from './Icon.astro';
-import { site, pricing } from '../site.config';
+import { pricing } from '../site.config';
 import { trialLength } from '../lib/trial';
 const p = pricing.paid;
 const buyHref = p.checkoutURL || '/support#contact';
@@ -32,7 +32,7 @@ const included = [
       <a class="btn btn-primary btn-pill" href="/download">Download free trial</a>
       <a class="btn btn-ghost btn-pill" href={buyHref}>Buy now</a>
     </div>
-    <p class="secure">{site.requirements}<br />Secure checkout by Dodo Payments</p>
+    <p class="secure">Secure checkout by Dodo Payments</p>
   </div>
   <ul class="included">
     {included.map((t) => <li><Icon name="check" size={18} />{t}</li>)}
