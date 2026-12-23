@@ -13,7 +13,8 @@ summary:
 
 **Since 1.7.4, Wardlume updates itself.**
 - **Checking:** Menu bar → **Check for Updates…** shows what's new. Click **Install Update**, and Wardlume relaunches on the new version.
-- **Your choice:** the second time you open Wardlume, it asks once whether to check for updates automatically. The update window also has a box to download and install future updates automatically. Change both any time in **Settings → Advanced → Updates**.
+- **When there's an update:** a blue dot appears on the menu bar icon, with **Update to…** at the top of its menu, until you install it. A small card also tells you once per version.
+- **Your choice:** when setup finishes, Wardlume asks once whether to check for updates automatically. The update window also has a box to download and install future updates automatically. Change both any time in **Settings → Advanced → Updates**.
 - **Admin password:** `.pkg` installs live in `/Applications` owned by the system, so installing an update asks for your Mac password.
 - **Never while warded:** Wardlume never checks or installs while the ward is up.
 

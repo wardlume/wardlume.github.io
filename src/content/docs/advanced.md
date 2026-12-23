@@ -4,7 +4,7 @@ description: The optional no-authentication emergency exit, and resetting all se
 order: 7
 icon: warning
 summary:
-  - "Updates: check daily (never while warded), and optionally install on quit."
+  - "Updates: check every 6 hours (never while warded), and optionally install on their own."
   - "Emergency exit (⌘⇧W) drops the ward with no authentication. Off by default; leave it off unless you need it."
   - "Reset all restores defaults but keeps your custom assets and permissions."
 ---
@@ -13,8 +13,8 @@ summary:
 
 ## Updates
 
-- **Check for updates automatically:** once a day, never while the ward is up.
-- **Download and install updates automatically:** installs when you quit Wardlume.
+- **Check for updates automatically:** every 6 hours, never while the ward is up. A check that comes due during a ward runs right after you unlock.
+- **Download and install updates automatically:** installs when you click **Restart** or quit Wardlume.
 - **Status and Check Now:** shows when Wardlume last checked and why a check failed, for example offline or a server error.
 
 Updates come through a separate, sandboxed downloader. See [Privacy & security](/docs/privacy-security).
